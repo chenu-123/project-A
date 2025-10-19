@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <script type="module" src="main.js"></script>
+  <title>MentiAI - Privacy & Security</title>
+</head>
+<body x-data="privacySecurityApp()">
+  <header>
+    <script src="chat-widget.js"></script>
+     <script src="notification.js"></script>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="my-progress.html">My Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar">JS</div>
+        <span>James Smith</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-sidebar">
+      <div class="profile-menu">
+        <a href="profile.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile Information</span>
+        </a>
+        <a href="account-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Account Settings</span>
+        </a>
+        <a href="notification-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Notification Settings</span>
+        </a>
+        <a href="privacy-security.html" class="profile-menu-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Privacy & Security</span>
+        </a>
+        <a href="mydata.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>My Data</span>
+        </a>
+        <a href="help-support.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Help & Support</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="section-header">
+        <h2>Privacy & Security</h2>
+        <p style="margin: 0; color: var(--text-light);">Control how your data is used and protect your account</p>
+      </div>
+
+      <div class="settings-sections">
+        <!-- Data Privacy -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Data Privacy</h3>
+            <p>Control how your personal information is collected and used</p>
+          </div>
+          <div class="settings-card-content">
+            <template x-for="setting in dataPrivacySettings">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title" x-text="setting.title"></div>
+                  <div class="setting-description" x-text="setting.description"></div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" 
+                         :id="setting.id" 
+                         class="toggle-input" 
+                         x-model="privacySettings[setting.id]"
+                         @change="updatePrivacySetting(setting.id)">
+                  <label :for="setting.id" class="toggle-label"></label>
+                </div>
+              </div>
+            </template>
+
+            <div class="privacy-notice">
+              <div class="notice-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </div>
+              <div class="notice-content">
+                <strong>Your Privacy Matters</strong>
+                <p>All personal data is encrypted and stored securely. We never share your individual responses with third parties without your explicit consent.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Security -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Account Security</h3>
+            <p>Secure your account with additional protection measures</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="security-status">
+              <div class="security-score">
+                <div class="score-circle">
+                  <div class="score-value" x-text="securityScore + '%'"></div>
+                </div>
+                <div class="score-info">
+                  <div class="score-title">Security Score</div>
+                  <div class="score-description" x-text="securityScoreText"></div>
+                </div>
+              </div>
+              <div class="security-recommendations">
+                <h4>Recommendations</h4>
+                <ul>
+                  <template x-for="recommendation in securityRecommendations">
+                    <li x-html="recommendation"></li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Two-Factor Authentication (2FA)</div>
+                <div class="setting-description">Add an extra layer of security with SMS or authenticator app</div>
+              </div>
+              <button class="btn btn-primary" @click="setup2FA()">Set Up 2FA</button>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Login Notifications</div>
+                <div class="setting-description">Get notified when someone logs into your account</div>
+              </div>
+              <div class="toggle-switch">
+                <input type="checkbox" 
+                       id="login-notifications" 
+                       class="toggle-input" 
+                       x-model="securitySettings.loginNotifications"
+                       @change="updateSecuritySetting('loginNotifications')">
+                <label for="login-notifications" class="toggle-label"></label>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Session Timeout</div>
+                <div class="setting-description">Automatically log out after period of inactivity</div>
+              </div>
+              <select class="form-control" 
+                      style="width: auto;"
+                      x-model="securitySettings.sessionTimeout"
+                      @change="updateSecuritySetting('sessionTimeout')">
+                <template x-for="option in timeoutOptions">
+                  <option :value="option.value" x-text="option.label"></option>
+                </template>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Sessions -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Active Sessions</h3>
+            <p>Manage devices and browsers currently logged into your account</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="session-list">
+              <template x-for="session in activeSessions">
+                <div class="session-item" :class="{ 'current': session.current }">
+                  <div class="session-icon" x-html="session.icon"></div>
+                  <div class="session-info">
+                    <div class="session-device" x-text="session.device"></div>
+                    <div class="session-details" x-text="session.details"></div>
+                    <div class="session-time" x-text="session.time"></div>
+                  </div>
+                  <div x-show="session.current" class="session-badge current">Current</div>
+                  <button x-show="!session.current" 
+                          class="btn btn-outline btn-sm"
+                          @click="revokeSession(session.id)"
+                          :disabled="session.revoked"
+                          x-text="session.revoked ? 'Revoked' : 'Revoke'">
+                  </button>
+                </div>
+              </template>
+            </div>
+
+            <div class="session-actions">
+              <button class="btn btn-outline" @click="revokeAllSessions()">Revoke All Other Sessions</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Sharing -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Data Sharing & Consent</h3>
+            <p>Control how your information may be shared</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="consent-section">
+              <h4>University Partnership</h4>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Share Anonymous Progress Data with University</div>
+                  <div class="setting-description">Help your university understand student wellbeing trends (no personal identification)</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" 
+                         id="university-sharing" 
+                         class="toggle-input"
+                         x-model="sharingSettings.universitySharing"
+                         @change="updateSharingSetting('universitySharing')">
+                  <label for="university-sharing" class="toggle-label"></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="consent-section">
+              <h4>Emergency Contacts</h4>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Crisis Intervention Protocol</div>
+                  <div class="setting-description">Allow MentiAI to contact emergency services or designated contacts if concerning patterns are detected</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" 
+                         id="crisis-intervention" 
+                         class="toggle-input"
+                         x-model="sharingSettings.crisisIntervention"
+                         @change="updateCrisisIntervention()">
+                  <label for="crisis-intervention" class="toggle-label"></label>
+                </div>
+              </div>
+
+              <div class="emergency-contacts" x-show="sharingSettings.crisisIntervention" x-transition>
+                <h5>Emergency Contacts</h5>
+                <template x-for="(contact, index) in emergencyContacts" :key="index">
+                  <div class="contact-item">
+                    <input type="text" class="form-control" placeholder="Contact Name" x-model="contact.name">
+                    <input type="text" class="form-control" placeholder="Phone Number" x-model="contact.phone">
+                    <input type="text" class="form-control" placeholder="Relationship" x-model="contact.relationship">
+                    <button class="btn btn-outline btn-sm" @click="removeEmergencyContact(index)">Remove</button>
+                  </div>
+                </template>
+                <button class="btn btn-outline" @click="addEmergencyContact()">Add Emergency Contact</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy Controls -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Privacy Controls</h3>
+            <p>Additional privacy settings and data requests</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="privacy-actions">
+              <template x-for="action in privacyActions">
+                <div class="privacy-action-item">
+                  <div class="action-info">
+                    <div class="action-title" x-text="action.title"></div>
+                    <div class="action-description" x-text="action.description"></div>
+                  </div>
+                  <button class="btn btn-outline" @click="handlePrivacyAction(action.type)">
+                    <span x-text="action.buttonText"></span>
+                  </button>
+                </div>
+              </template>
+            </div>
+
+            <div class="privacy-notice">
+              <div class="notice-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 12l2 2 4-4"></path>
+                  <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h9l4 4V12z"></path>
+                </svg>
+              </div>
+              <div class="notice-content">
+                <strong>Your Rights</strong>
+                <p>You have the right to access, correct, or delete your personal data at any time. Contact our support team if you need assistance with any privacy-related requests.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function privacySecurityApp() {
+      return {
+        privacySettings: {
+          'personalization-data': true,
+          'analytics-data': true,
+          'research-data': false
+        },
+        securitySettings: {
+          loginNotifications: true,
+          sessionTimeout: '30'
+        },
+        sharingSettings: {
+          universitySharing: false,
+          crisisIntervention: true
+        },
+        securityScore: 85,
+        securityScoreText: 'Your account security is strong',
+        securityRecommendations: [
+          '✅ Strong password in use',
+          '⚠️ Enable two-factor authentication',
+          '✅ Recent login activity monitored'
+        ],
+        dataPrivacySettings: [
+          {
+            id: 'personalization-data',
+            title: 'Data Collection for Personalization',
+            description: 'Allow MentiAI to use your responses to provide personalized recommendations'
+          },
+          {
+            id: 'analytics-data',
+            title: 'Anonymous Analytics',
+            description: 'Help improve MentiAI by sharing anonymous usage statistics'
+          },
+          {
+            id: 'research-data',
+            title: 'Research Participation',
+            description: 'Allow your anonymized data to be used for mental health research (optional)'
+          }
+        ],
+        timeoutOptions: [
+          { value: '30', label: '30 minutes' },
+          { value: '60', label: '1 hour' },
+          { value: '240', label: '4 hours' },
+          { value: 'never', label: 'Never' }
+        ],
+        activeSessions: [
+          {
+            id: 1,
+            device: 'Chrome on Windows',
+            details: 'Melbourne, Victoria • Current session',
+            time: 'Active now',
+            current: true,
+            revoked: false,
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>'
+          },
+          {
+            id: 2,
+            device: 'Mobile Safari',
+            details: 'Melbourne, Victoria',
+            time: '2 hours ago',
+            current: false,
+            revoked: false,
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>'
+          },
+          {
+            id: 3,
+            device: 'Firefox on Mac',
+            details: 'Melbourne, Victoria',
+            time: '1 day ago',
+            current: false,
+            revoked: false,
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>'
+          }
+        ],
+        emergencyContacts: [
+          {
+            name: 'Dr. Sarah Mitchell',
+            phone: '+61 3 9925 2000',
+            relationship: 'University Counselor'
+          }
+        ],
+        privacyActions: [
+          {
+            type: 'download',
+            title: 'Download Your Data',
+            description: 'Get a copy of all data associated with your account',
+            buttonText: 'Request Download'
+          },
+          {
+            type: 'export',
+            title: 'Data Portability',
+            description: 'Transfer your data to another mental health platform',
+            buttonText: 'Export Data'
+          },
+          {
+            type: 'manage',
+            title: 'Request Data Deletion',
+            description: 'Permanently delete specific types of data from your account',
+            buttonText: 'Manage Data'
+          }
+        ],
+
+        init() {
+          if (typeof initMentiAIChat === 'function') {
+            initMentiAIChat();
+          }
+        },
+
+        updatePrivacySetting(settingId) {
+          console.log(`Privacy setting ${settingId} updated:`, this.privacySettings[settingId]);
+          this.showSettingUpdated();
+        },
+
+        updateSecuritySetting(settingId) {
+          console.log(`Security setting ${settingId} updated:`, this.securitySettings[settingId]);
+          this.showSettingUpdated();
+        },
+
+        updateSharingSetting(settingId) {
+          console.log(`Sharing setting ${settingId} updated:`, this.sharingSettings[settingId]);
+          this.showSettingUpdated();
+        },
+
+        updateCrisisIntervention() {
+          if (!this.sharingSettings.crisisIntervention) {
+            if (confirm('Disabling crisis intervention will remove your emergency contacts. Are you sure?')) {
+              // Keep setting as false
+            } else {
+              this.sharingSettings.crisisIntervention = true;
+            }
+          }
+          this.showSettingUpdated();
+        },
+
+        setup2FA() {
+          alert('2FA setup would open here with QR code or SMS options');
+        },
+
+        revokeSession(sessionId) {
+          if (confirm('Are you sure you want to revoke this session?')) {
+            const session = this.activeSessions.find(s => s.id === sessionId);
+            if (session) {
+              session.revoked = true;
+            }
+          }
+        },
+
+        revokeAllSessions() {
+          if (confirm('This will log you out of all other devices. Continue?')) {
+            this.activeSessions.forEach(session => {
+              if (!session.current) {
+                session.revoked = true;
+              }
+            });
+          }
+        },
+
+        addEmergencyContact() {
+          this.emergencyContacts.push({
+            name: '',
+            phone: '',
+            relationship: ''
+          });
+        },
+
+        removeEmergencyContact(index) {
+          if (confirm('Remove this emergency contact?')) {
+            this.emergencyContacts.splice(index, 1);
+          }
+        },
+
+        handlePrivacyAction(actionType) {
+          switch(actionType) {
+            case 'download':
+              alert('Your data download request has been submitted. You will receive an email with download instructions within 24 hours.');
+              break;
+            case 'export':
+              alert('Data export functionality would be implemented here');
+              break;
+            case 'manage':
+              window.location.href = 'mydata.html';
+              break;
+          }
+        },
+
+        showSettingUpdated() {
+          // Visual feedback for setting changes
+          const event = new CustomEvent('settingUpdated');
+          document.dispatchEvent(event);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

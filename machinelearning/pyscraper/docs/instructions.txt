@@ -1,0 +1,46 @@
+The following dependancies must be installed through pip:
+
+- nltk
+- unidecode
+- fastapi
+- numpy
+- joblib
+- sentence-transformers
+
+You can do so through the following commmand:
+
+> pip install nltk unidecode fastapi
+
+To run the application, enter the following command into the console:
+
+> python3 pyscraper.py
+
+You can pass the following arguments to the program:
+
+> debug=none,log,devel
+
+Set the logging level of the program.
+
+none - Do not log at all. The default setting.
+log - Log to the logfile but not to the console.
+devel - Log to logfile and to the console.
+
+> dbaddress=[IP]
+
+Set the IP address of the database, can be remote.
+
+> dbname=[name]
+
+Set the name of the database to be used.
+
+> dbuser=[username]
+
+Set the name of the database user.
+
+> dbpassword=[password]
+
+Set the password of the database user.
+
+> help
+
+Send this current help text to the console.

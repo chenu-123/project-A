@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <script type="module" src="main.js"></script>
+  <title>MentiAI - Student Wellbeing</title>
+</head>
+
+<body x-data="frontPageApp()">
+  <header>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="auth-buttons dropdown" x-data="{ openDropdown: null }">
+      <button 
+        class="btn btn-outline dropdown-toggle"
+        @click="openDropdown = openDropdown === 'login' ? null : 'login'"
+      >
+        Login
+      </button>
+      <div 
+        class="dropdown-menu"
+        :style="{ display: openDropdown === 'login' ? 'block' : 'none' }"
+      >
+        <a href="login-student.html">Student Login</a>
+        <a href="login-admin.html">Admin Login</a>
+      </div>
+
+      <button 
+        class="btn btn-primary dropdown-toggle"
+        @click="openDropdown = openDropdown === 'signup' ? null : 'signup'"
+      >
+        Sign Up
+      </button>
+      <div 
+        class="dropdown-menu"
+        :style="{ display: openDropdown === 'signup' ? 'block' : 'none' }"
+      >
+        <a href="signup-student.html">Student Sign Up</a>
+        <a href="signup-admin.html">Admin Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main @click="$dispatch('close-dropdowns')">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Supporting ICT Students' Mental Wellbeing</h1>
+        <p class="hero-subtitle">MentiAI helps first-term ICT students identify stress factors, improve mental wellbeing, and boost academic success.</p>
+        <div>
+          <a href="dashboard.html" class="btn btn-primary">Access Dashboard</a>
+          <a href="#about" class="btn btn-outline" style="margin-left: 0.5rem;">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/api/placeholder/600/400" alt="Students collaborating on a project">
+      </div>
+    </section>
+
+    <div class="tab-container" id="about">
+      <div class="tabs">
+        <div 
+          class="tab" 
+          :class="{ active: activeTab === 'about' }"
+          @click="activeTab = 'about'"
+        >
+          About MentiAI
+        </div>
+        <div 
+          class="tab" 
+          :class="{ active: activeTab === 'resources' }"
+          @click="activeTab = 'resources'"
+        >
+          Mental Health Resources
+        </div>
+      </div>
+
+      <!-- About Tab Content -->
+      <div 
+        class="tab-content" 
+        :class="{ active: activeTab === 'about' }"
+        x-show="activeTab === 'about'"
+        x-transition
+      >
+        <div class="about-container">
+          <div class="card about-section">
+            <h2 class="about-title">What is MentiAI?</h2>
+            <p class="about-text">MentiAI is an AI-powered tool designed specifically for first-term ICT students. Our platform helps identify stress factors that might affect your mental wellbeing and academic performance during this critical transition period.</p>
+
+            <p class="about-text">By combining data from multiple sources, including student surveys and feedback, MentiAI generates valuable insights and personalized recommendations to support your success.</p>
+
+            <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; font-weight: 600;">Key Features</h3>
+            <ul class="feature-list">
+              <template x-for="(feature, index) in keyFeatures" :key="index">
+                <li class="feature-item">
+                  <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                  </div>
+                  <span x-text="feature"></span>
+                </li>
+              </template>
+            </ul>
+          </div>
+
+          <div class="card about-section">
+            <h2 class="about-title">Why MentiAI Matters</h2>
+            <p class="about-text">First-term ICT students face unique challenges. The transition to higher education, combined with the technical demands of ICT programs, can create significant stress.</p>
+
+            <p class="about-text">Research shows that supporting student mental wellbeing not only improves quality of life but also enhances academic performance and retention rates. This is especially important in addressing skill shortages in the ICT sector.</p>
+
+            <p class="about-text">MentiAI bridges the gap between academic support and mental health resources, providing a holistic approach to student success.</p>
+
+            <div style="margin-top: 2rem;">
+              <a href="dashboard.html" class="btn btn-primary">Get Started with MentiAI</a>
+              <a href="about.html" class="btn btn-outline" style="margin-left: 0.5rem;">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resources Tab Content -->
+      <div 
+        class="tab-content" 
+        :class="{ active: activeTab === 'resources' }"
+        x-show="activeTab === 'resources'"
+        x-transition
+      >
+        <h2 style="margin-bottom: 1.5rem;">External Mental Health Resources</h2>
+        <p style="margin-bottom: 2rem;">If you're experiencing mental health challenges, these organizations can provide professional support and guidance.</p>
+
+        <div class="resources-grid">
+          <template x-for="(resource, index) in mentalHealthResources" :key="index">
+            <div class="resource-card">
+              <div class="resource-image" :style="{ backgroundColor: resource.bgColor }">
+                <div x-html="resource.icon"></div>
+              </div>
+              <div class="resource-content">
+                <h3 class="resource-title" x-text="resource.title"></h3>
+                <p class="resource-description" x-text="resource.description"></p>
+                <a 
+                  :href="resource.link" 
+                  class="btn btn-primary"
+                  @click="handleResourceClick(resource.title)"
+                  x-text="resource.buttonText"
+                ></a>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function frontPageApp() {
+      return {
+        activeTab: 'about',
+        
+        keyFeatures: [
+          'Personalised stress management strategies',
+          'Academic resource recommendations',
+          'Mental wellbeing tracking and insights',
+          'Access to mental health resources'
+        ],
+
+        mentalHealthResources: [
+          {
+            title: 'Crisis Support Line',
+            description: '24/7 confidential support for anyone experiencing emotional distress or suicidal thoughts.',
+            buttonText: 'Call Now',
+            link: 'tel:131114',
+            bgColor: 'var(--primary)',
+            icon: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94m-1 7.98v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>`
+          },
+          {
+            title: 'Student Counseling Services',
+            description: 'Free counseling sessions available to all enrolled students through your university.',
+            buttonText: 'Book Appointment',
+            link: '#',
+            bgColor: 'var(--secondary)',
+            icon: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>`
+          }
+        ],
+
+        init() {
+          // Close dropdowns when clicking on main content
+          document.addEventListener('close-dropdowns', () => {
+            // This will be handled by the dropdown component
+          });
+        },
+
+        handleResourceClick(resourceTitle) {
+          console.log('Resource accessed:', resourceTitle);
+          // Track resource access for analytics
+        }
+      }
+    }
+  </script>
+</body>
+</html>

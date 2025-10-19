@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MentiAI - Student Mental Wellbeing Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="main.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="chat-widget.js" defer></script>
+  <script src="notification.js" defer></script>
+</head>
+
+<body x-data="dashboardApp()" x-init="init()">
+  <header>
+    <div class="logo">Menti<span>AI</span></div>
+
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar" x-text="userInitials"></div>
+        <span x-text="userName"></span>
+      </a>
+      <button @click="logout" class="btn btn-logout">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 x-text="'Welcome back, ' + userName + '!'"></h1>
+    <p>Here's your mental wellness snapshot for this week.</p>
+
+    <div class="dashboard">
+      <div class="main-content">
+        <!-- Status Cards -->
+        <div class="status-cards">
+          <template x-for="card in statusCards" :key="card.id">
+            <div class="status-card">
+              <div class="status-icon" :style="card.iconStyle" x-html="card.icon"></div>
+              <div class="status-title" x-text="card.title"></div>
+              <div class="status-value" x-text="card.value"></div>
+              <div class="status-trend" :style="card.trendStyle" x-html="card.trend"></div>
+            </div>
+          </template>
+        </div>
+
+        <!-- Stress Factors Chart -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Stress Factors Analysis</h2>
+            <div class="card-actions">
+              <template x-for="filter in chartFilters" :key="filter">
+                <button class="btn btn-outline"
+                        :class="{ 'active': activeFilter === filter }"
+                        @click="setActiveFilter(filter)"
+                        x-text="filter"></button>
+              </template>
+            </div>
+          </div>
+
+          <div class="stress-level-chart">
+            <div class="chart-bars">
+              <template x-for="bar in chartData" :key="bar.label">
+                <div class="chart-bar">
+                  <div class="bar" :style="'height:' + bar.height + '%; background-color:' + bar.color + ';'"></div>
+                  <div class="bar-label" x-text="bar.label"></div>
+                </div>
+              </template>
+            </div>
+
+            <div class="chart-legend">
+              <template x-for="legend in legendItems" :key="legend.label">
+                <div class="legend-item">
+                  <div class="legend-color" :style="'background-color:' + legend.color + ';'"></div>
+                  <span x-text="legend.label"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Mental Health Recommendations</h2>
+          </div>
+          <div class="recommendations">
+            <template x-for="rec in recommendations" :key="rec.id">
+              <div class="recommendation-item">
+                <div class="recommendation-icon" :style="rec.iconStyle" x-html="rec.icon"></div>
+                <div class="recommendation-content">
+                  <div class="recommendation-title" x-text="rec.title"></div>
+                  <div class="recommendation-text" x-text="rec.text"></div>
+                  <div class="recommendation-actions">
+                    <button class="btn btn-primary"
+                            @click="handleRecommendation(rec.action)"
+                            x-text="rec.buttonText"></button>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Mood Tracker -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Today's Check-in</h2>
+          </div>
+          <div class="mood-tracker">
+            <p>How are you feeling today?</p>
+            <input type="range" min="1" max="5" x-model="moodValue" class="slider" />
+            <div class="mood-labels">
+              <span>Stressed</span>
+              <span>Okay</span>
+              <span>Great</span>
+            </div>
+            <button class="btn btn-primary"
+                    style="width:100%;"
+                    @click="logMood()"
+                    :disabled="isLoggingMood"
+                    x-text="isLoggingMood ? 'Logging...' : 'Log Mood'"></button>
+          </div>
+        </div>
+
+        <!-- Quick Access -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Quick Access</h2>
+          </div>
+          <div class="resources-list">
+            <template x-for="resource in quickResources" :key="resource.id">
+              <a href="#" class="resource-item" @click.prevent="openResource(resource.action)">
+                <div class="resource-icon" x-html="resource.icon"></div>
+                <span x-text="resource.name"></span>
+              </a>
+            </template>
+          </div>
+        </div>
+
+        <!-- Focus Areas -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Focus Areas</h2>
+          </div>
+          <div class="tags">
+            <template x-for="tag in focusTags" :key="tag.id">
+              <div class="tag"
+                   :class="{ 'active': activeTag === tag.id }"
+                   @click="setActiveTag(tag.id)"
+                   x-text="tag.name"></div>
+            </template>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function dashboardApp() {
+      return {
+        moodValue: 3,
+        isLoggingMood: false,
+        activeFilter: 'Weekly',
+        activeTag: 1,
+        userName: 'Guest',
+        userInitials: 'G',
+
+        statusCards: [
+          { id: 1, title: 'Stress Level', value: 'Moderate', trend: '15% better than last week',
+            trendStyle: 'color: var(--secondary);',
+            icon: '⚡', iconStyle: 'background-color: rgba(79,70,229,0.1); color: var(--primary);' },
+          { id: 2, title: 'Study Time', value: '18.5 hrs', trend: '3 hrs less than target',
+            trendStyle: 'color: var(--danger);',
+            icon: '📚', iconStyle: 'background-color: rgba(16,185,129,0.1); color: var(--secondary);' },
+          { id: 3, title: 'Sleep Quality', value: 'Fair', trend: 'Similar to last week',
+            trendStyle: '', icon: '😴',
+            iconStyle: 'background-color: rgba(245,158,11,0.1); color: var(--warning);' }
+        ],
+
+        chartFilters: ['Weekly', 'Monthly', 'Filters'],
+
+        chartData: [
+          { label: 'Assignments', height: 65, color: 'var(--warning)' },
+          { label: 'Exams', height: 85, color: 'var(--danger)' },
+          { label: 'Group Work', height: 45, color: 'var(--primary)' },
+          { label: 'Time Management', height: 30, color: 'var(--secondary)' },
+          { label: 'Course Material', height: 50, color: 'var(--primary)' },
+          { label: 'Personal Issues', height: 20, color: 'var(--secondary)' }
+        ],
+
+        legendItems: [
+          { label: 'High Risk', color: 'var(--danger)' },
+          { label: 'Medium Risk', color: 'var(--warning)' },
+          { label: 'Normal', color: 'var(--primary)' },
+          { label: 'Low', color: 'var(--secondary)' }
+        ],
+
+        recommendations: [
+          { id: 1, title: 'Exam Preparation Strategy',
+            text: "We've noticed your stress levels spike before exams. Try our guided 2-week plan.",
+            buttonText: 'View Plan', action: 'exam-plan', icon: '📝' },
+          { id: 2, title: 'Assignment Planning Tools',
+            text: 'Your assignment stress is moderate. Use our interactive planner to manage tasks.',
+            buttonText: 'Try Planner', action: 'assignment-planner', icon: '📊' },
+          { id: 3, title: 'Sleep Improvement Program',
+            text: 'Your sleep quality is affecting focus. Start our 7-day sleep program.',
+            buttonText: 'Start Program', action: 'sleep-program', icon: '😴' }
+        ],
+
+        quickResources: [
+          { id: 1, name: 'Study Guides', action: 'study-guides', icon: '📚' },
+          { id: 2, name: 'Assignment Templates', action: 'templates', icon: '📋' },
+          { id: 3, name: 'Mental Wellness', action: 'wellness', icon: '🧠' },
+          { id: 4, name: 'Get Help', action: 'help', icon: '🆘' }
+        ],
+
+        focusTags: [
+          { id: 1, name: 'Exam Preparation' },
+          { id: 2, name: 'Time Management' },
+          { id: 3, name: 'Programming' },
+          { id: 4, name: 'Group Projects' },
+          { id: 5, name: 'Study Techniques' },
+          { id: 6, name: 'Self Care' }
+        ],
+
+        async init() {
+          try {
+            // Get username from localStorage (set during login)
+            const username = localStorage.getItem('mentiai_username');
+            
+            if (!username) {
+              // No user logged in, redirect to login
+              window.location.href = 'login-student.html';
+              return;
+            }
+
+            // Get REAL user data from backend - CHANGED PORT
+            const res = await fetch('http://localhost:3000/api/user/real-data');
+            if (!res.ok) throw new Error('Failed to fetch user data');
+            const data = await res.json();
+            
+            // Update dashboard with REAL user data
+            this.userName = data.user.fullName;
+            this.userInitials = data.user.firstname.charAt(0) + data.user.lastname.charAt(0);
+            
+            console.log("✅ REAL user data loaded:", data.user);
+            
+          } catch (e) {
+            console.error('Dashboard init failed:', e);
+            
+            // Try to get user data from localStorage as fallback
+            const userDataStr = localStorage.getItem('mentiai_userdata');
+            if (userDataStr) {
+              const userArray = JSON.parse(userDataStr);
+              this.userName = `${userArray[3]} ${userArray[4]}`; // firstname + lastname
+              this.userInitials = userArray[3].charAt(0) + userArray[4].charAt(0);
+            } else {
+              // No user data, redirect to login
+              window.location.href = 'login-student.html';
+            }
+          }
+        },
+
+        logout() { 
+          localStorage.removeItem('mentiai_username');
+          localStorage.removeItem('mentiai_userdata');
+          window.location.href = 'login-student.html'; 
+        },
+        
+        setActiveFilter(f) { this.activeFilter = f; },
+        handleRecommendation(a) { alert(`Opening: ${a}`); },
+        async logMood() {
+          this.isLoggingMood = true;
+          await new Promise(r => setTimeout(r, 1000));
+          alert(`Mood logged: ${this.moodValue}/5`);
+          this.isLoggingMood = false;
+        },
+        openResource(a) { alert(`Opening resource: ${a}`); },
+        setActiveTag(t) { this.activeTag = t; }
+      };
+    }
+  </script>
+</body>
+</html>

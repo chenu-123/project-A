@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login - MentiAI</title>
+  <link href="styles.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="cookie_functions.js"></script>
+</head>
+<body x-data="loginApp()">
+  <main>
+    <form @submit.prevent="handleSubmit">
+      <div class="container">
+        <h1>Student Login</h1>
+        <p>Please enter your username and password to log in.</p>
+        <hr />
+        <label for="username">Username</label>
+        <input type="text" id="username" x-model="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" x-model="password" required>
+
+        <div class="remember">
+          <input type="checkbox" id="rememberMe" x-model="rememberMe">
+          <label for="rememberMe">Remember me</label>
+        </div>
+
+        <div class="error-message" x-text="errorMessage" style="color:red;"></div>
+
+        <button type="submit" class="btn btn-primary" :disabled="isLoading" x-text="isLoading ? 'Logging in...' : 'Log In'"></button>
+        <p>Don't have an account? <a href="signup-student.html">Sign Up</a></p>
+        
+        <!-- Demo credentials info -->
+        <div style="margin-top: 20px; padding: 10px; background: #f5f5f5; border-radius: 5px; font-size: 14px;">
+          <p style="margin: 0 0 10px 0; color: #666; font-weight: bold;">Available Users:</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div>
+              <strong>admin</strong><br>
+              Password: <code>admin</code>
+            </div>
+            <div>
+              <strong>chenuki</strong><br>
+              Password: <code>chenuki123</code>
+            </div>
+            <div>
+              <strong>student1</strong><br>
+              Password: <code>pass123</code>
+            </div>
+            <div>
+              <strong>student2</strong><br>
+              Password: <code>pass123</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    function loginApp() {
+      return {
+        username: '',
+        password: '',
+        rememberMe: false,
+        errorMessage: '',
+        isLoading: false,
+
+        async handleSubmit() {
+          this.isLoading = true;
+          this.errorMessage = '';
+
+          try {
+            // Use the new authentication endpoint with real password checking
+            const authResponse = await fetch(`http://localhost:3000/api/auth/login/${this.username}/${this.password}`);
+            const authData = await authResponse.json();
+            
+            console.log("Auth response:", authData);
+
+            if (authData.success && authData.user) {
+              // Successful login - store user data
+              localStorage.setItem('mentiai_username', this.username);
+              localStorage.setItem('mentiai_userdata', JSON.stringify([
+                authData.user.username,
+                this.password, // Store the entered password
+                authData.user.email,
+                authData.user.firstname,
+                authData.user.lastname,
+                authData.user.admin || false
+              ]));
+              
+              console.log("✅ Login successful for:", this.username);
+              window.location.href = 'dashboard.html';
+              
+            } else {
+              // Login failed
+              this.errorMessage = authData.message || 'Login failed. Please check your credentials.';
+            }
+            
+          } catch (err) {
+            console.error('Login error:', err);
+            this.errorMessage = 'Login service unavailable. Please try again later.';
+          } finally {
+            this.isLoading = false;
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

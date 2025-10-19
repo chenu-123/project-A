@@ -1,0 +1,33 @@
+{
+  "id": 1749808303173,
+  "submittedAt": "2025-06-13T09:51:43.174Z",
+  "responses": {
+    "personalInfo": {
+      "age": "18-25",
+      "gender": "female",
+      "occupation": "employed"
+    },
+    "physicalHealth": {
+      "physicalHealth": "3",
+      "sleepHours": "less-than-4",
+      "exerciseFrequency": "never"
+    },
+    "mentalHealth": {
+      "stressLevel": "2",
+      "depressionFrequency": "never"
+    },
+    "lifestyle": {
+      "socialQuality": "5",
+      "socialFrequency": "never",
+      "substances": [
+        "alcohol"
+      ],
+      "screenTime": "less-than-1"
+    },
+    "summary": {
+      "additionalComments": "",
+      "receiveRecommendations": true
+    }
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36"
+}

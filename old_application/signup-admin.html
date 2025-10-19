@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-Up</title>
+    <link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <main>
+        <form action="http://mercury.swin.edu.au/it000000/formtest.php" method="post">
+            <div class="container">
+              <h1>Sign Up</h1>
+              <p>Please fill in this form to create an account.</p>
+              <hr>
+    
+              <label for="fName"><b>First Name</b></label>
+              <input type="text" placeholder="Enter First Name" name="fName" required>
+              <div id="fName-error" class="error-message"></div>
+    
+              <label for="lName"><b>Last Name</b></label>
+              <input type="text" placeholder="Enter Last Name" name="lName" required>
+              <div id="lName-error" class="error-message"></div>
+          
+              <label for="email"><b>Email</b></label>
+              <input type="text" placeholder="Enter Email" name="email" required>
+              <div id="email-error" class="error-message"></div>
+              
+              <label for="uname"><b>Username</b></label>
+              <input type="text" placeholder="Enter Username" name="uname" required>
+              <div id="uname-error" class="error-message"></div>
+              
+              <label for="password"><b>Password</b></label>
+              <input type="password" placeholder="Enter Password" name="password" required>
+              <div id="password-error" class="error-message"></div>
+              
+              <label for="confirm"><b>Repeat Password</b></label>
+              <input type="password" placeholder="Repeat Password" name="confirm" required>
+              <div id="confirm-error" class="error-message"></div>              
+          
+              <label>
+                <input type="checkbox" checked="checked" name="remember" style="margin-bottom:15px"> Remember me!
+              </label>
+          
+              <p>By creating an account you agree to our <a href="#" style="color:dodgerblue">Terms & Conditions</a>.</p><br>
+    
+              <div class="container buttons">
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+                <button type="reset" class="btn btn-outline">Reset</button>
+                <span class="login">Already have an account? <a href="login.html">Log in!</a></span>
+              </div>
+            </div>
+        </form> 
+    </main>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function (e) {
+            const fName = document.querySelector('input[name="fName"]').value.trim();
+            const lName = document.querySelector('input[name="lName"]').value.trim();
+            const email = document.querySelector('input[name="email"]').value.trim();
+            const uname = document.querySelector('input[name="uname"]').value.trim();
+            const password = document.querySelector('input[name="password"]').value;
+            const confirm = document.querySelector('input[name="confirm"]').value;
+        
+            const fNameError = document.getElementById('fName-error');
+            const lNameError = document.getElementById('lName-error');
+            const emailError = document.getElementById('email-error');
+            const unameError = document.getElementById('uname-error');
+            const passwordError = document.getElementById('password-error');
+            const confirmError = document.getElementById('confirm-error');
+
+            const resetButton = document.querySelector('button[type="reset"]');
+            resetButton.addEventListener('click', function () {
+                document.getElementById('email-error').textContent = '';
+                document.getElementById('uname-error').textContent = '';
+                document.getElementById('password-error').textContent = '';
+                document.getElementById('confirm-error').textContent = '';
+            });
+      
+            // Clear all previous errors
+            fNameError.textContent = '';
+            lNameError.textContent = '';
+            emailError.textContent = '';
+            unameError.textContent = '';
+            passwordError.textContent = '';
+            confirmError.textContent = '';
+            
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const passwordRegex = /^(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
+        
+            let isValid = true;
+        
+            // Validate Email
+            if (!emailRegex.test(email)) {
+                emailError.textContent = 'Please enter a valid email address.';
+                isValid = false;
+            }
+        
+            // Validate Username 
+            if (uname.length < 8) {
+                unameError.textContent = 'Username must be at least 8 characters long.';
+                isValid = false;
+            }
+        
+            // Validate Password w/restrictions
+            if (!passwordRegex.test(password)) {
+                passwordError.textContent = 'Password must be at least 8 characters long and contain at least one special character.';
+                isValid = false;
+            }
+        
+            // Validate Confirmation of Password
+            if (password !== confirm) {
+                confirmError.textContent = 'Passwords do not match.';
+                isValid = false;
+            }
+        
+            // Prevent submission if anything is invalid
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+    </script>      
+</body>
+</html>

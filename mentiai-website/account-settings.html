@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <script type="module" src="main.js"></script>
+  <title>MentiAI - Account Settings</title>
+</head>
+<body x-data="accountSettingsApp()">
+  <header>
+    <script src="chat-widget.js"></script>
+    <script src="notification.js"></script>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="my-progress.html">My Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar">JS</div>
+        <span>James Smith</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-sidebar">
+      <div class="profile-menu">
+        <a href="profile.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile Information</span>
+        </a>
+        <a href="account-settings.html" class="profile-menu-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Account Settings</span>
+        </a>
+        <a href="notification-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Notification Settings</span>
+        </a>
+        <a href="privacy-security.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Privacy & Security</span>
+        </a>
+        <a href="my-data.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>My Data</span>
+        </a>
+        <a href="help-support.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Help & Support</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="section-header">
+        <h2>Account Settings</h2>
+      </div>
+
+      <div class="settings-sections">
+        <!-- Login & Security -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Login & Security</h3>
+            <p>Manage your account credentials and security settings</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Email Address</div>
+                <div class="setting-description">james.smith@example.com</div>
+              </div>
+              <button @click="changeEmail()" class="btn btn-outline">Change</button>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Password</div>
+                <div class="setting-description">Last updated 3 months ago</div>
+              </div>
+              <button @click="changePassword()" class="btn btn-outline">Change</button>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Two-Factor Authentication</div>
+                <div class="setting-description">Add an extra layer of security to your account</div>
+              </div>
+              <div class="toggle-switch">
+                <input 
+                  type="checkbox" 
+                  id="2fa-toggle" 
+                  class="toggle-input" 
+                  x-model="settings.twoFactorEnabled"
+                  @change="toggleTwoFactor()"
+                >
+                <label for="2fa-toggle" class="toggle-label"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Preferences -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Account Preferences</h3>
+            <p>Customize your account experience</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Language</div>
+                <div class="setting-description">Choose your preferred language</div>
+              </div>
+              <select 
+                class="form-control" 
+                style="width: auto;"
+                x-model="settings.language"
+                @change="updateLanguage()"
+              >
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Time Zone</div>
+                <div class="setting-description">Set your local time zone</div>
+              </div>
+              <select 
+                class="form-control" 
+                style="width: auto;"
+                x-model="settings.timezone"
+                @change="updateTimezone()"
+              >
+                <option value="Australia/Melbourne">UTC+10 (Melbourne)</option>
+                <option value="UTC">UTC+0 (London)</option>
+                <option value="America/New_York">UTC-5 (New York)</option>
+                <option value="America/Los_Angeles">UTC-8 (Los Angeles)</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Dark Mode</div>
+                <div class="setting-description">Switch to dark theme</div>
+              </div>
+              <div class="toggle-switch">
+                <input 
+                  type="checkbox" 
+                  id="dark-mode-toggle" 
+                  class="toggle-input"
+                  x-model="settings.darkMode"
+                  @change="toggleDarkMode()"
+                >
+                <label for="dark-mode-toggle" class="toggle-label"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Status -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Account Status</h3>
+            <p>Information about your account</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="account-info-grid">
+              <div class="account-info-item">
+                <div class="account-info-label">Account Type</div>
+                <div class="account-info-value">Student <span class="badge badge-success">Active</span></div>
+              </div>
+              <div class="account-info-item">
+                <div class="account-info-label">Member Since</div>
+                <div class="account-info-value">January 15, 2024</div>
+              </div>
+              <div class="account-info-item">
+                <div class="account-info-label">Last Login</div>
+                <div class="account-info-value">Today at 2:30 PM</div>
+              </div>
+              <div class="account-info-item">
+                <div class="account-info-label">Sessions Completed</div>
+                <div class="account-info-value">47 sessions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="settings-card danger-zone">
+          <div class="settings-card-header">
+            <h3>Danger Zone</h3>
+            <p>Irreversible account actions</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Deactivate Account</div>
+                <div class="setting-description">Temporarily disable your account. You can reactivate it anytime.</div>
+              </div>
+              <button @click="deactivateAccount()" class="btn btn-outline">Deactivate</button>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Delete Account</div>
+                <div class="setting-description">Permanently delete your account and all associated data. This cannot be undone.</div>
+              </div>
+              <button @click="deleteAccount()" class="btn btn-danger">Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function accountSettingsApp() {
+      return {
+        settings: {
+          twoFactorEnabled: false,
+          language: 'en',
+          timezone: 'Australia/Melbourne',
+          darkMode: false
+        },
+
+        init() {
+          // Initialize chat widget if available
+          if (typeof initMentiAIChat === 'function') {
+            initMentiAIChat();
+          }
+        },
+
+        toggleTwoFactor() {
+          console.log('2FA toggled:', this.settings.twoFactorEnabled);
+          // Here you would typically send the change to your backend
+          this.showSettingUpdated();
+        },
+
+        toggleDarkMode() {
+          console.log('Dark mode toggled:', this.settings.darkMode);
+          // Apply dark mode theme
+          document.body.classList.toggle('dark-mode', this.settings.darkMode);
+          this.showSettingUpdated();
+        },
+
+        updateLanguage() {
+          console.log('Language updated:', this.settings.language);
+          this.showSettingUpdated();
+        },
+
+        updateTimezone() {
+          console.log('Timezone updated:', this.settings.timezone);
+          this.showSettingUpdated();
+        },
+
+        changeEmail() {
+          alert('Change email functionality would be implemented here');
+        },
+
+        changePassword() {
+          alert('Change password functionality would be implemented here');
+        },
+
+        deactivateAccount() {
+          if (confirm('Are you sure you want to deactivate your account?')) {
+            alert('Account deactivation would be processed here');
+          }
+        },
+
+        deleteAccount() {
+          const confirmText = 'DELETE ACCOUNT';
+          const userInput = prompt(`This action is permanent and cannot be undone!\n\nType "${confirmText}" to confirm deletion:`);
+          
+          if (userInput === confirmText) {
+            alert('Account deletion would be processed here');
+          }
+        },
+
+        showSettingUpdated() {
+          // Visual feedback for setting changes
+          const event = new CustomEvent('settingUpdated');
+          document.dispatchEvent(event);
+        }
+      }
+    }
+  </script>
+</body>
+</html>

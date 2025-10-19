@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log-In</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+
+<body>
+  <main>
+    <form action="http://mercury.swin.edu.au/it000000/formtest.php" method="post">
+      <div class="container">
+    
+        <h1 class="title">Student Login</h1>
+        <p class="description">Enter your student username or email and password to continue.</p>
+        <hr>
+    
+        <div class="container">
+          <label for="uname"><b>Username or Email</b></label>
+          <input type="text" placeholder="Enter Username or Email" name="uname" required>
+          <div id="uname-error" class="error-message"></div>
+    
+          <label for="psw"><b>Password</b></label>
+          <input type="password" placeholder="Enter Password" name="psw" required>
+          <div id="psw-error" class="error-message"></div>
+    
+          <button type="submit" class="btn btn-primary">Login</button>
+          
+          <label>
+            <input type="checkbox" checked="checked" name="remember"> Remember me
+          </label>
+        </div>
+    
+        <div class="container buttons">
+          <span class="btn"><a href="#">Forgot password?</a></span>
+          <span class="btn"><a href="signup.html">Don't have an account? Sign up!</a></span>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    document.querySelector('form').addEventListener('submit', function (e) {
+      const unameInput = document.querySelector('input[name="uname"]');
+      const pswInput = document.querySelector('input[name="psw"]');
+  
+      const uname = unameInput.value.trim();
+      const psw = pswInput.value;
+  
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const passwordRegex = /^(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
+  
+      const unameError = document.getElementById('uname-error');
+      const pswError = document.getElementById('psw-error');
+  
+      // Clears any previous errors
+      unameError.textContent = '';
+      pswError.textContent = '';
+  
+      let isValid = true;
+  
+      const isEmail = emailRegex.test(uname);
+      const isUsername = uname.length >= 8 && !isEmail;
+  
+      if (!isEmail && !isUsername) {
+        unameError.textContent = 'Username must be at least 8 characters or a valid email address.';
+        isValid = false;
+      }
+  
+      if (!passwordRegex.test(psw)) {
+        pswError.textContent = 'Password must be at least 8 characters long and contain at least ONE special character.';
+        isValid = false;
+      }
+  
+      if (!isValid) {
+        e.preventDefault(); // Prevents the form from submitting
+      }
+    });
+  </script>
+  
+
+</body>
+</html>

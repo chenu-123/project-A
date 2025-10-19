@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <script type="module" src="main.js"></script>
+  <title>MentiAI - Help & Support</title>
+</head>
+<body x-data="helpSupportApp()">
+  <header>
+    <script src="chat-widget.js"></script>
+     <script src="notification.js"></script>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="my-progress.html">My Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+     <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar">JS</div>
+        <span>James Smith</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-sidebar">
+      <div class="profile-menu">
+        <a href="profile.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile Information</span>
+        </a>
+        <a href="account-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Account Settings</span>
+        </a>
+        <a href="notification-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Notification Settings</span>
+        </a>
+        <a href="privacy-security.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Privacy & Security</span>
+        </a>
+        <a href="mydata.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>My Data</span>
+        </a>
+        <a href="help-support.html" class="profile-menu-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Help & Support</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="section-header">
+        <h2>Help & Support</h2>
+        <p style="margin: 0; color: var(--text-light);">Get help with using MentiAI and managing your mental health</p>
+      </div>
+
+      <div class="settings-sections">
+        <!-- Quick Help -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Quick Help</h3>
+            <p>Common questions and quick solutions</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="quick-help-search">
+              <div class="search-box">
+                <input type="text" class="form-control" placeholder="Search for help topics..." 
+                       x-model="searchQuery" @keypress.enter="performSearch()">
+                <button class="search-btn" @click="performSearch()">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="help-categories">
+              <template x-for="category in helpCategories">
+                <div class="help-category" @click="openCategory(category.key)">
+                  <div class="category-icon" x-html="category.icon"></div>
+                  <div class="category-info">
+                    <h4 x-text="category.title"></h4>
+                    <p x-text="category.description"></p>
+                  </div>
+                  <div class="category-arrow">›</div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Frequently Asked Questions</h3>
+            <p>Answers to the most common questions</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="faq-list">
+              <template x-for="(faq, index) in faqItems">
+                <div class="faq-item" :class="{ 'open': openFaq === index }">
+                  <div class="faq-question" @click="toggleFaq(index)">
+                    <h4 x-text="faq.question"></h4>
+                    <div class="faq-toggle" x-text="openFaq === index ? '−' : '+'"></div>
+                  </div>
+                  <div class="faq-answer" x-show="openFaq === index" x-transition>
+                    <p x-text="faq.answer"></p>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Support -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Contact Support</h3>
+            <p>Get direct help from our support team</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="support-options">
+              <template x-for="option in supportOptions">
+                <div class="support-option">
+                  <div class="support-icon" x-html="option.icon"></div>
+                  <div class="support-info">
+                    <h4 x-text="option.title"></h4>
+                    <p x-text="option.description"></p>
+                    <div class="support-availability" x-text="option.availability"></div>
+                  </div>
+                  <button class="btn" :class="option.buttonClass" 
+                          @click="handleSupportAction(option.action)">
+                    <span x-text="option.buttonText"></span>
+                  </button>
+                </div>
+              </template>
+            </div>
+
+            <div class="support-form">
+              <h4>Quick Support Request</h4>
+              <form class="contact-form" @submit.prevent="submitSupportForm()">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="support-category">Category</label>
+                    <select id="support-category" class="form-control" x-model="supportForm.category">
+                      <option>Technical Issue</option>
+                      <option>Account Problem</option>
+                      <option>Data Question</option>
+                      <option>Feature Request</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="support-priority">Priority</label>
+                    <select id="support-priority" class="form-control" x-model="supportForm.priority">
+                      <option>Low</option>
+                      <option>Medium</option>
+                      <option>High</option>
+                      <option>Urgent</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="support-subject">Subject</label>
+                  <input type="text" id="support-subject" class="form-control" 
+                         placeholder="Brief description of your issue" x-model="supportForm.subject">
+                </div>
+                <div class="form-group">
+                  <label for="support-message">Message</label>
+                  <textarea id="support-message" class="form-control" rows="5" 
+                            placeholder="Please provide detailed information about your issue or question..."
+                            x-model="supportForm.message"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" 
+                          :disabled="isSubmitting" x-text="isSubmitting ? 'Submitting...' : 'Submit Request'">
+                  </button>
+                  <button type="button" class="btn btn-outline" @click="saveDraft()">
+                    <span x-text="draftSaved ? 'Draft Saved' : 'Save Draft'"></span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resources & Documentation -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Resources & Documentation</h3>
+            <p>Helpful guides and additional resources</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="resource-links">
+              <template x-for="category in resourceCategories">
+                <div class="resource-category">
+                  <h4 x-text="category.title"></h4>
+                  <div class="resource-list">
+                    <template x-for="resource in category.resources">
+                      <a href="#" class="resource-link" @click.prevent="openResource(resource.title)">
+                        <div class="resource-icon" x-text="resource.icon"></div>
+                        <div class="resource-info">
+                          <div class="resource-title" x-text="resource.title"></div>
+                          <div class="resource-description" x-text="resource.description"></div>
+                        </div>
+                      </a>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>System Status</h3>
+            <p>Current status of MentiAI services</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="status-overview">
+              <div class="status-indicator">
+                <div class="status-dot" :class="systemStatus.status"></div>
+                <span class="status-text" x-text="systemStatus.message"></span>
+              </div>
+              <div class="status-updated" x-text="'Last updated: ' + systemStatus.lastUpdated"></div>
+            </div>
+
+            <div class="service-status">
+              <template x-for="service in services">
+                <div class="service-item">
+                  <div class="service-name" x-text="service.name"></div>
+                  <div class="service-status-badge" :class="service.status.toLowerCase()" 
+                       x-text="service.status"></div>
+                </div>
+              </template>
+            </div>
+
+            <div class="status-footer">
+              <a href="#" class="btn btn-outline" @click.prevent="viewStatusPage()">View Status Page</a>
+              <a href="#" class="btn btn-outline" @click.prevent="subscribeToUpdates()">Subscribe to Updates</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function helpSupportApp() {
+      return {
+        searchQuery: '',
+        openFaq: null,
+        isSubmitting: false,
+        draftSaved: false,
+        supportForm: {
+          category: 'Technical Issue',
+          priority: 'Low',
+          subject: '',
+          message: ''
+        },
+        helpCategories: [
+          {
+            key: 'getting-started',
+            title: 'Getting Started',
+            description: 'Learn the basics of using MentiAI',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>'
+          },
+          {
+            key: 'surveys',
+            title: 'Surveys & Assessments',
+            description: 'Understanding your wellness check-ins',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H5a2 2 0 0 0-2 2v3c0 .55.45 1 1 1h4v-6zM20 12h-4v6h4c.55 0 1-.45 1-1v-3a2 2 0 0 0-2-2z"></path><path d="M15 7v6h4l-4-6z"></path><path d="M9 7v6H5l4-6z"></path></svg>'
+          },
+          {
+            key: 'privacy',
+            title: 'Privacy & Data',
+            description: 'Your data security and privacy controls',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>'
+          },
+          {
+            key: 'technical',
+            title: 'Technical Issues',
+            description: 'Troubleshoot problems and bugs',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>'
+          }
+        ],
+        faqItems: [
+          {
+            question: 'How often should I complete the wellness surveys?',
+            answer: 'We recommend completing the daily check-in survey once per day, ideally at the same time each day. The weekly comprehensive survey should be completed once per week. Consistency helps provide better insights into your mental health patterns.'
+          },
+          {
+            question: 'Is my data confidential and secure?',
+            answer: 'Yes, absolutely. All your personal data is encrypted and stored securely. We never share your individual responses with third parties without your explicit consent. Your privacy is our top priority, and we comply with all relevant data protection regulations.'
+          },
+          {
+            question: 'What should I do if I\'m experiencing a mental health crisis?',
+            answer: 'If you\'re experiencing a mental health emergency, please contact emergency services immediately (000 in Australia) or go to your nearest emergency room. For non-emergency support, you can contact Lifeline (13 11 14), Beyond Blue (1300 224 636), or your university\'s counseling services.'
+          },
+          {
+            question: 'Can I export my progress data?',
+            answer: 'Yes! You can export all your data from the "My Data" section in your profile settings. You can download your complete data archive or specific data types like survey responses or progress analytics in various formats including CSV and JSON.'
+          },
+          {
+            question: 'How are my personalized recommendations generated?',
+            answer: 'Our AI analyzes your survey responses, progress patterns, and preferences to suggest personalized mental health resources and strategies. The recommendations are based on evidence-based practices and are updated as your data evolves. You can always opt out of personalization in your privacy settings.'
+          },
+          {
+            question: 'Can I use MentiAI on my mobile device?',
+            answer: 'Yes, MentiAI is fully responsive and works on all modern mobile browsers. We\'re also developing a dedicated mobile app that will be available soon. You can access all features through your mobile browser for now.'
+          },
+          {
+            question: 'What if I miss several survey check-ins?',
+            answer: 'That\'s perfectly fine! Mental health journeys have ups and downs. You can always resume your check-ins whenever you\'re ready. The system will adjust your progress tracking accordingly, and your data remains valuable regardless of frequency.'
+          }
+        ],
+        supportOptions: [
+          {
+            title: 'Live Chat',
+            description: 'Chat with our support team in real-time',
+            availability: 'Available: Mon-Fri 9AM-6PM AEST',
+            buttonText: 'Start Chat',
+            buttonClass: 'btn-primary',
+            action: 'startChat',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>'
+          },
+          {
+            title: 'Email Support',
+            description: 'Send us a detailed message about your issue',
+            availability: 'Response time: Usually within 24 hours',
+            buttonText: 'Send Email',
+            buttonClass: 'btn-outline',
+            action: 'sendEmail',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>'
+          },
+          {
+            title: 'Phone Support',
+            description: 'Speak directly with a support representative',
+            availability: 'Available: Mon-Fri 9AM-5PM AEST',
+            buttonText: 'Call +61 3 9925 2000',
+            buttonClass: 'btn-outline',
+            action: 'callSupport',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>'
+          }
+        ],
+        resourceCategories: [
+          {
+            title: 'User Guides',
+            resources: [
+              { title: 'Getting Started Guide', description: 'Complete introduction to using MentiAI', icon: '📚' },
+              { title: 'Understanding Your Dashboard', description: 'How to read and interpret your progress data', icon: '📊' },
+              { title: 'Privacy & Security Guide', description: 'Learn about data protection and privacy controls', icon: '🔒' }
+            ]
+          },
+          {
+            title: 'Mental Health Resources',
+            resources: [
+              { title: 'Understanding Mental Health', description: 'Educational resources about mental wellness', icon: '🧠' },
+              { title: 'Student Wellness Tips', description: 'Strategies for managing academic stress', icon: '🎓' },
+              { title: 'Crisis Resources', description: 'Emergency contacts and support services', icon: '🆘' }
+            ]
+          },
+          {
+            title: 'Technical',
+            resources: [
+              { title: 'Troubleshooting Guide', description: 'Common issues and solutions', icon: '🔧' },
+              { title: 'Mobile Usage Tips', description: 'Optimizing MentiAI for mobile devices', icon: '📱' },
+              { title: 'Browser Requirements', description: 'Supported browsers and system requirements', icon: '⚙️' }
+            ]
+          }
+        ],
+        systemStatus: {
+          status: 'operational',
+          message: 'All Systems Operational',
+          lastUpdated: '5 minutes ago'
+        },
+        services: [
+          { name: 'Web Application', status: 'Operational' },
+          { name: 'Survey System', status: 'Operational' },
+          { name: 'Analytics Engine', status: 'Operational' },
+          { name: 'Notification Service', status: 'Operational' },
+          { name: 'Data Export', status: 'Operational' }
+        ],
+
+        init() {
+          if (typeof initMentiAIChat === 'function') {
+            initMentiAIChat();
+          }
+          setInterval(() => this.updateSystemStatus(), 5 * 60 * 1000);
+        },
+
+        performSearch() {
+          if (this.searchQuery.trim()) {
+            alert(`Searching for: "${this.searchQuery}"\n\nSearch results would be displayed here.`);
+          }
+        },
+
+        openCategory(categoryKey) {
+          alert(`${categoryKey} help section would open here with relevant articles and guides.`);
+        },
+
+        toggleFaq(index) {
+          this.openFaq = this.openFaq === index ? null : index;
+        },
+
+        handleSupportAction(action) {
+          switch(action) {
+            case 'startChat':
+              alert('Live chat feature would open here. Currently connecting you to support...');
+              break;
+            case 'sendEmail':
+              window.location.href = 'mailto:support@mentiai.com';
+              break;
+            case 'callSupport':
+              alert('Calling support at +61 3 9925 2000');
+              break;
+          }
+        },
+
+        submitSupportForm() {
+          if (!this.supportForm.subject.trim() || !this.supportForm.message.trim()) {
+            alert('Please fill in both subject and message fields.');
+            return;
+          }
+
+          this.isSubmitting = true;
+          
+          setTimeout(() => {
+            alert('Support request submitted successfully! We\'ll get back to you soon.');
+            this.supportForm = {
+              category: 'Technical Issue',
+              priority: 'Low',
+              subject: '',
+              message: ''
+            };
+            this.isSubmitting = false;
+          }, 2000);
+        },
+
+        saveDraft() {
+          if (this.supportForm.subject.trim() || this.supportForm.message.trim()) {
+            this.draftSaved = true;
+            setTimeout(() => {
+              this.draftSaved = false;
+            }, 2000);
+          }
+        },
+
+        openResource(title) {
+          alert(`Opening: ${title}\n\nThis would navigate to the resource page.`);
+        },
+
+        viewStatusPage() {
+          alert('This would open the detailed system status page.');
+        },
+
+        subscribeToUpdates() {
+          alert('This would open the status update subscription form.');
+        },
+
+        updateSystemStatus() {
+          if (Math.random() < 0.1) {
+            this.systemStatus = {
+              status: 'maintenance',
+              message: 'Minor Maintenance in Progress',
+              lastUpdated: new Date().toLocaleTimeString()
+            };
+          } else {
+            this.systemStatus = {
+              status: 'operational',
+              message: 'All Systems Operational',
+              lastUpdated: new Date().toLocaleTimeString()
+            };
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

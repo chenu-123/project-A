@@ -1,0 +1,401 @@
+course_load,study_hours,stress_level,stressors,support_needs,specific_concerns,unit,label
+moderate,0-10,2,assignments,study-skills,I feel isolated and lonely,infosys,Time Management Stress
+moderate,11-20,4,exams,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,programming,Fear of Failure
+heavy,11-20,2,assignments,"technical-help,study-skills",I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Support Needed
+heavy,11-20,2,assignments,study-skills,I often feel anxious about my grades and performance in class.,proskills,Support Needed
+moderate,11-20,4,assignments,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,cybersecurity,Fear of Failure
+moderate,0-10,2,exams,"mental-health,work-life-balance",especially during remote learning.,proskills,Syntax Difficulty
+light,21-30,2,exams,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Lab Challenges
+heavy,30+,5,group-work,mental-health,I often feel anxious about my grades and performance in class.,proskills,Time Management Stress
+light,21-30,1,group-work,study-skills,I worry about my future and whether I'll be successful in my career.,programming,Lab Challenges
+light,0-10,2,assignments,work-life-balance,I have trouble asking for help when I don't understand the material.,cybersecurity,Support Needed
+light,11-20,5,exams,mental-health,I feel isolated and lonely,proskills,Fear of Failure
+heavy,11-20,1,group-work,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,infosys,Fear of Failure
+moderate,21-30,3,assignments,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,proskills,Lab Challenges
+moderate,11-20,4,assignments,work-life-balance,I often feel anxious about my grades and performance in class.,proskills,Support Needed
+moderate,11-20,2,group-work,mental-health,I often feel anxious about my grades and performance in class.,proskills,Time Management Stress
+light,0-10,5,group-work,mental-health,especially during remote learning.,cybersecurity,Support Needed
+light,11-20,2,exams,work-life-balance,I worry about my future and whether I'll be successful in my career.,cybersecurity,Lab Challenges
+moderate,0-10,4,assignments,study-skills,I worry about my future and whether I'll be successful in my career.,infosys,Syntax Difficulty
+light,30+,2,assignments,work-life-balance,I worry about my future and whether I'll be successful in my career.,cybersecurity,Support Needed
+moderate,21-30,5,group-work,"mental-health,work-life-balance,technical-help",I feel like I'm falling behind compared to my classmates.,programming,Syntax Difficulty
+light,11-20,5,exams,"mental-health,work-life-balance,technical-help",I have trouble asking for help when I don't understand the material.,cybersecurity,Time Management Stress
+light,0-10,2,group-work,"mental-health,work-life-balance,technical-help",I feel isolated and lonely,infosys,Fear of Failure
+light,11-20,3,group-work,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,programming,Learning Excitement
+light,0-10,2,group-work,mental-health,I have trouble asking for help when I don't understand the material.,proskills,Fear of Failure
+light,21-30,5,exams,mental-health,I feel isolated and lonely,programming,Support Needed
+heavy,11-20,4,assignments,work-life-balance,I feel like I'm falling behind compared to my classmates.,cybersecurity,Support Needed
+light,30+,2,exams,technical-help,I have trouble asking for help when I don't understand the material.,programming,Lab Challenges
+light,11-20,2,group-work,mental-health,I feel like I'm falling behind compared to my classmates.,proskills,Lab Challenges
+light,0-10,4,exams,technical-help,I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Syntax Difficulty
+light,30+,3,exams,mental-health,I worry about my future and whether I'll be successful in my career.,proskills,Fear of Failure
+heavy,30+,3,exams,"mental-health,work-life-balance,technical-help",I feel like I'm falling behind compared to my classmates.,infosys,Support Needed
+heavy,30+,3,exams,"technical-help,study-skills",I feel overwhelmed with all the assignments and exams coming up.,proskills,Fear of Failure
+heavy,30+,2,assignments,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,infosys,Support Needed
+moderate,0-10,3,exams,"mental-health,work-life-balance,technical-help",I feel isolated and lonely,proskills,Learning Excitement
+moderate,30+,3,exams,work-life-balance,I feel isolated and lonely,infosys,Lab Challenges
+light,21-30,4,exams,"technical-help,study-skills",especially during remote learning.,programming,Lab Challenges
+light,0-10,1,assignments,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,programming,Lab Challenges
+moderate,30+,5,exams,mental-health,I often feel anxious about my grades and performance in class.,cybersecurity,Lab Challenges
+heavy,30+,2,exams,study-skills,especially during remote learning.,infosys,Learning Excitement
+light,0-10,5,group-work,"mental-health,work-life-balance,technical-help",I feel like I'm falling behind compared to my classmates.,infosys,Syntax Difficulty
+light,11-20,3,exams,mental-health,I feel like I'm falling behind compared to my classmates.,programming,Learning Excitement
+light,0-10,5,exams,"technical-help,study-skills",I worry about my future and whether I'll be successful in my career.,cybersecurity,Support Needed
+heavy,21-30,4,assignments,technical-help,I feel like I'm falling behind compared to my classmates.,cybersecurity,Syntax Difficulty
+moderate,0-10,3,group-work,technical-help,especially during remote learning.,programming,Time Management Stress
+moderate,21-30,3,exams,work-life-balance,especially during remote learning.,cybersecurity,Learning Excitement
+moderate,0-10,4,group-work,"mental-health,work-life-balance,technical-help",I feel isolated and lonely,proskills,Time Management Stress
+moderate,21-30,5,assignments,work-life-balance,I feel like I'm falling behind compared to my classmates.,programming,Support Needed
+moderate,11-20,5,assignments,mental-health,I worry about my future and whether I'll be successful in my career.,infosys,Time Management Stress
+moderate,11-20,4,exams,technical-help,I feel overwhelmed with all the assignments and exams coming up.,programming,Fear of Failure
+heavy,0-10,5,assignments,study-skills,I worry about my future and whether I'll be successful in my career.,cybersecurity,Syntax Difficulty
+heavy,0-10,1,exams,technical-help,I often feel anxious about my grades and performance in class.,programming,Time Management Stress
+moderate,30+,5,group-work,work-life-balance,I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+heavy,0-10,4,assignments,mental-health,I feel isolated and lonely,infosys,Syntax Difficulty
+light,0-10,5,exams,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,proskills,Learning Excitement
+heavy,30+,1,exams,technical-help,I feel isolated and lonely,proskills,Lab Challenges
+moderate,0-10,1,group-work,work-life-balance,I have trouble asking for help when I don't understand the material.,cybersecurity,Syntax Difficulty
+heavy,11-20,3,exams,mental-health,I feel like I'm falling behind compared to my classmates.,infosys,Syntax Difficulty
+moderate,11-20,2,group-work,work-life-balance,I feel isolated and lonely,infosys,Syntax Difficulty
+light,30+,1,assignments,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,proskills,Learning Excitement
+heavy,21-30,2,assignments,"mental-health,work-life-balance",especially during remote learning.,cybersecurity,Lab Challenges
+moderate,21-30,4,exams,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,infosys,Learning Excitement
+heavy,30+,1,assignments,work-life-balance,I worry about my future and whether I'll be successful in my career.,programming,Time Management Stress
+moderate,21-30,3,exams,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,cybersecurity,Fear of Failure
+heavy,21-30,5,group-work,study-skills,I feel isolated and lonely,cybersecurity,Lab Challenges
+light,0-10,3,group-work,work-life-balance,I have trouble asking for help when I don't understand the material.,proskills,Lab Challenges
+heavy,30+,4,assignments,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,cybersecurity,Support Needed
+heavy,11-20,3,group-work,technical-help,especially during remote learning.,infosys,Time Management Stress
+heavy,30+,5,assignments,technical-help,I feel isolated and lonely,programming,Learning Excitement
+moderate,11-20,2,group-work,work-life-balance,I have trouble asking for help when I don't understand the material.,infosys,Syntax Difficulty
+heavy,11-20,4,exams,"technical-help,study-skills",I feel overwhelmed with all the assignments and exams coming up.,proskills,Lab Challenges
+heavy,0-10,2,assignments,technical-help,I worry about my future and whether I'll be successful in my career.,programming,Support Needed
+heavy,30+,4,group-work,work-life-balance,I feel overwhelmed with all the assignments and exams coming up.,programming,Time Management Stress
+moderate,30+,4,assignments,technical-help,I have trouble asking for help when I don't understand the material.,proskills,Lab Challenges
+heavy,30+,1,assignments,study-skills,I feel overwhelmed with all the assignments and exams coming up.,programming,Fear of Failure
+light,0-10,3,assignments,study-skills,I have trouble asking for help when I don't understand the material.,infosys,Support Needed
+light,21-30,1,group-work,study-skills,especially during remote learning.,proskills,Lab Challenges
+light,11-20,1,group-work,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,infosys,Fear of Failure
+heavy,0-10,4,group-work,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,cybersecurity,Learning Excitement
+heavy,11-20,1,exams,mental-health,I feel like I'm falling behind compared to my classmates.,proskills,Time Management Stress
+heavy,11-20,3,group-work,mental-health,I have trouble asking for help when I don't understand the material.,cybersecurity,Time Management Stress
+light,0-10,1,assignments,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,infosys,Support Needed
+light,11-20,5,group-work,mental-health,I often feel anxious about my grades and performance in class.,proskills,Lab Challenges
+moderate,0-10,1,exams,"mental-health,work-life-balance,technical-help",I feel overwhelmed with all the assignments and exams coming up.,proskills,Support Needed
+light,0-10,3,exams,study-skills,I often feel anxious about my grades and performance in class.,proskills,Syntax Difficulty
+light,21-30,2,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,cybersecurity,Fear of Failure
+moderate,0-10,4,assignments,mental-health,I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Time Management Stress
+heavy,30+,2,assignments,mental-health,I have trouble asking for help when I don't understand the material.,infosys,Fear of Failure
+heavy,21-30,1,group-work,mental-health,I feel overwhelmed with all the assignments and exams coming up.,proskills,Fear of Failure
+moderate,11-20,3,exams,technical-help,I feel overwhelmed with all the assignments and exams coming up.,proskills,Fear of Failure
+light,0-10,3,assignments,work-life-balance,I have trouble asking for help when I don't understand the material.,programming,Lab Challenges
+moderate,0-10,3,group-work,technical-help,I feel like I'm falling behind compared to my classmates.,programming,Learning Excitement
+moderate,0-10,2,assignments,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,proskills,Syntax Difficulty
+light,21-30,2,group-work,mental-health,I feel isolated and lonely,proskills,Fear of Failure
+heavy,0-10,1,assignments,study-skills,especially during remote learning.,cybersecurity,Fear of Failure
+light,11-20,4,assignments,mental-health,I have trouble asking for help when I don't understand the material.,infosys,Fear of Failure
+light,11-20,1,group-work,mental-health,I feel isolated and lonely,proskills,Syntax Difficulty
+heavy,0-10,2,assignments,mental-health,especially during remote learning.,programming,Lab Challenges
+light,11-20,2,assignments,"mental-health,work-life-balance,technical-help",I feel overwhelmed with all the assignments and exams coming up.,programming,Lab Challenges
+moderate,0-10,1,exams,mental-health,I feel like I'm falling behind compared to my classmates.,proskills,Lab Challenges
+moderate,30+,4,assignments,technical-help,I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Fear of Failure
+moderate,0-10,5,assignments,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Syntax Difficulty
+light,11-20,5,exams,"technical-help,study-skills",I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+light,21-30,2,group-work,"technical-help,study-skills",I feel overwhelmed with all the assignments and exams coming up.,proskills,Learning Excitement
+moderate,0-10,4,exams,study-skills,I feel isolated and lonely,infosys,Syntax Difficulty
+light,0-10,1,assignments,work-life-balance,I have trouble asking for help when I don't understand the material.,programming,Time Management Stress
+moderate,0-10,3,assignments,technical-help,I worry about my future and whether I'll be successful in my career.,programming,Learning Excitement
+light,0-10,5,group-work,technical-help,I feel overwhelmed with all the assignments and exams coming up.,programming,Lab Challenges
+moderate,21-30,1,exams,mental-health,especially during remote learning.,infosys,Learning Excitement
+heavy,0-10,3,group-work,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,programming,Fear of Failure
+moderate,30+,1,group-work,technical-help,I worry about my future and whether I'll be successful in my career.,cybersecurity,Learning Excitement
+heavy,0-10,1,assignments,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,programming,Support Needed
+heavy,11-20,3,exams,mental-health,I often feel anxious about my grades and performance in class.,proskills,Fear of Failure
+moderate,0-10,5,exams,technical-help,I feel overwhelmed with all the assignments and exams coming up.,programming,Learning Excitement
+heavy,0-10,3,assignments,work-life-balance,I feel isolated and lonely,infosys,Support Needed
+heavy,11-20,5,exams,"mental-health,work-life-balance",I feel like I'm falling behind compared to my classmates.,proskills,Lab Challenges
+moderate,0-10,3,exams,technical-help,I feel isolated and lonely,proskills,Lab Challenges
+heavy,21-30,5,exams,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,infosys,Learning Excitement
+heavy,30+,5,exams,technical-help,I feel like I'm falling behind compared to my classmates.,cybersecurity,Syntax Difficulty
+light,0-10,5,exams,technical-help,I have trouble asking for help when I don't understand the material.,proskills,Fear of Failure
+heavy,30+,5,exams,mental-health,I feel overwhelmed with all the assignments and exams coming up.,infosys,Time Management Stress
+moderate,0-10,3,group-work,work-life-balance,I worry about my future and whether I'll be successful in my career.,proskills,Fear of Failure
+light,21-30,2,assignments,mental-health,I feel like I'm falling behind compared to my classmates.,infosys,Fear of Failure
+moderate,21-30,5,group-work,technical-help,I feel overwhelmed with all the assignments and exams coming up.,programming,Fear of Failure
+heavy,21-30,1,assignments,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,proskills,Syntax Difficulty
+heavy,30+,2,assignments,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,cybersecurity,Lab Challenges
+heavy,11-20,2,group-work,mental-health,I often feel anxious about my grades and performance in class.,programming,Lab Challenges
+light,21-30,5,assignments,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,infosys,Learning Excitement
+light,30+,1,assignments,study-skills,I feel isolated and lonely,programming,Lab Challenges
+light,30+,5,assignments,mental-health,I feel isolated and lonely,proskills,Lab Challenges
+moderate,11-20,3,assignments,mental-health,I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+heavy,21-30,4,assignments,work-life-balance,I feel overwhelmed with all the assignments and exams coming up.,infosys,Support Needed
+moderate,30+,4,assignments,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,programming,Learning Excitement
+light,11-20,4,exams,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,infosys,Time Management Stress
+moderate,0-10,5,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,programming,Fear of Failure
+light,21-30,4,exams,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,programming,Learning Excitement
+light,21-30,4,group-work,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,proskills,Fear of Failure
+moderate,21-30,1,exams,"technical-help,study-skills",I feel like I'm falling behind compared to my classmates.,programming,Lab Challenges
+light,0-10,1,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,programming,Support Needed
+light,30+,3,exams,mental-health,I have trouble asking for help when I don't understand the material.,proskills,Learning Excitement
+moderate,11-20,2,assignments,study-skills,I feel overwhelmed with all the assignments and exams coming up.,proskills,Lab Challenges
+light,0-10,2,assignments,technical-help,I have trouble asking for help when I don't understand the material.,infosys,Lab Challenges
+light,11-20,5,exams,work-life-balance,especially during remote learning.,proskills,Support Needed
+heavy,21-30,3,group-work,study-skills,I often feel anxious about my grades and performance in class.,proskills,Syntax Difficulty
+heavy,11-20,1,assignments,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,infosys,Syntax Difficulty
+light,30+,4,assignments,"technical-help,study-skills",I feel like I'm falling behind compared to my classmates.,programming,Time Management Stress
+light,11-20,5,group-work,mental-health,I worry about my future and whether I'll be successful in my career.,programming,Syntax Difficulty
+light,30+,4,group-work,"technical-help,study-skills",especially during remote learning.,infosys,Learning Excitement
+moderate,11-20,1,group-work,mental-health,I often feel anxious about my grades and performance in class.,infosys,Lab Challenges
+heavy,30+,4,group-work,mental-health,I worry about my future and whether I'll be successful in my career.,cybersecurity,Lab Challenges
+heavy,0-10,1,exams,work-life-balance,I have trouble asking for help when I don't understand the material.,proskills,Lab Challenges
+light,11-20,5,assignments,work-life-balance,especially during remote learning.,cybersecurity,Learning Excitement
+heavy,0-10,5,assignments,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,programming,Fear of Failure
+light,21-30,3,assignments,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,cybersecurity,Lab Challenges
+moderate,21-30,1,group-work,study-skills,I often feel anxious about my grades and performance in class.,cybersecurity,Lab Challenges
+light,30+,3,assignments,mental-health,I have trouble asking for help when I don't understand the material.,programming,Lab Challenges
+moderate,0-10,1,group-work,"mental-health,work-life-balance",especially during remote learning.,proskills,Syntax Difficulty
+moderate,21-30,3,assignments,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,programming,Time Management Stress
+light,30+,3,exams,study-skills,I feel overwhelmed with all the assignments and exams coming up.,infosys,Lab Challenges
+light,0-10,5,assignments,work-life-balance,I feel isolated and lonely,infosys,Time Management Stress
+light,30+,5,exams,study-skills,I have trouble asking for help when I don't understand the material.,cybersecurity,Support Needed
+moderate,0-10,1,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,cybersecurity,Support Needed
+light,11-20,3,exams,technical-help,I feel like I'm falling behind compared to my classmates.,cybersecurity,Lab Challenges
+light,21-30,4,exams,technical-help,I have trouble asking for help when I don't understand the material.,cybersecurity,Time Management Stress
+light,0-10,5,group-work,"mental-health,work-life-balance",I feel isolated and lonely,cybersecurity,Syntax Difficulty
+light,21-30,1,exams,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,programming,Support Needed
+moderate,30+,3,exams,mental-health,I feel overwhelmed with all the assignments and exams coming up.,infosys,Syntax Difficulty
+light,21-30,2,group-work,"mental-health,work-life-balance",I feel isolated and lonely,cybersecurity,Fear of Failure
+moderate,21-30,3,exams,study-skills,I feel isolated and lonely,programming,Learning Excitement
+heavy,30+,1,group-work,"mental-health,work-life-balance,technical-help",I feel isolated and lonely,proskills,Support Needed
+heavy,30+,3,assignments,study-skills,I feel like I'm falling behind compared to my classmates.,infosys,Learning Excitement
+heavy,21-30,5,assignments,"mental-health,work-life-balance,technical-help",especially during remote learning.,cybersecurity,Syntax Difficulty
+heavy,30+,3,group-work,"mental-health,work-life-balance",I feel like I'm falling behind compared to my classmates.,proskills,Syntax Difficulty
+heavy,11-20,4,assignments,work-life-balance,especially during remote learning.,cybersecurity,Syntax Difficulty
+moderate,30+,3,assignments,work-life-balance,I feel overwhelmed with all the assignments and exams coming up.,proskills,Support Needed
+moderate,30+,1,assignments,"mental-health,work-life-balance,technical-help",I feel like I'm falling behind compared to my classmates.,programming,Fear of Failure
+moderate,0-10,2,exams,"mental-health,work-life-balance,technical-help",I feel isolated and lonely,infosys,Time Management Stress
+light,30+,5,assignments,work-life-balance,especially during remote learning.,proskills,Lab Challenges
+moderate,21-30,1,group-work,work-life-balance,I feel isolated and lonely,cybersecurity,Syntax Difficulty
+heavy,21-30,4,assignments,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,proskills,Time Management Stress
+moderate,11-20,1,group-work,"technical-help,study-skills",I feel like I'm falling behind compared to my classmates.,proskills,Support Needed
+moderate,21-30,3,exams,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,proskills,Learning Excitement
+heavy,0-10,5,exams,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,proskills,Fear of Failure
+heavy,11-20,3,assignments,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,infosys,Syntax Difficulty
+light,11-20,3,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,programming,Learning Excitement
+moderate,11-20,2,exams,study-skills,I feel like I'm falling behind compared to my classmates.,proskills,Fear of Failure
+moderate,11-20,2,assignments,"mental-health,work-life-balance",I feel isolated and lonely,cybersecurity,Time Management Stress
+heavy,21-30,4,exams,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,cybersecurity,Syntax Difficulty
+heavy,30+,2,exams,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,cybersecurity,Fear of Failure
+light,21-30,4,exams,technical-help,I feel isolated and lonely,cybersecurity,Learning Excitement
+moderate,0-10,2,group-work,work-life-balance,I worry about my future and whether I'll be successful in my career.,proskills,Syntax Difficulty
+moderate,0-10,5,exams,"technical-help,study-skills",I feel isolated and lonely,proskills,Support Needed
+heavy,0-10,3,exams,technical-help,especially during remote learning.,proskills,Time Management Stress
+light,21-30,5,group-work,mental-health,I have trouble asking for help when I don't understand the material.,proskills,Fear of Failure
+light,0-10,3,exams,work-life-balance,I worry about my future and whether I'll be successful in my career.,cybersecurity,Fear of Failure
+light,0-10,2,assignments,technical-help,I feel isolated and lonely,cybersecurity,Fear of Failure
+light,30+,5,exams,"technical-help,study-skills",I feel isolated and lonely,programming,Fear of Failure
+light,11-20,4,group-work,mental-health,I often feel anxious about my grades and performance in class.,cybersecurity,Time Management Stress
+heavy,11-20,2,group-work,technical-help,I often feel anxious about my grades and performance in class.,programming,Support Needed
+light,0-10,2,group-work,mental-health,I worry about my future and whether I'll be successful in my career.,infosys,Time Management Stress
+light,30+,3,group-work,technical-help,I feel like I'm falling behind compared to my classmates.,programming,Syntax Difficulty
+light,21-30,4,assignments,mental-health,I often feel anxious about my grades and performance in class.,programming,Time Management Stress
+light,11-20,5,exams,technical-help,I often feel anxious about my grades and performance in class.,cybersecurity,Fear of Failure
+moderate,30+,3,exams,"technical-help,study-skills",I worry about my future and whether I'll be successful in my career.,cybersecurity,Time Management Stress
+heavy,11-20,4,group-work,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,proskills,Lab Challenges
+heavy,0-10,5,exams,technical-help,I worry about my future and whether I'll be successful in my career.,cybersecurity,Syntax Difficulty
+light,0-10,5,assignments,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,proskills,Time Management Stress
+heavy,30+,1,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,proskills,Time Management Stress
+light,21-30,2,exams,study-skills,I worry about my future and whether I'll be successful in my career.,cybersecurity,Syntax Difficulty
+moderate,11-20,5,assignments,technical-help,I feel like I'm falling behind compared to my classmates.,infosys,Learning Excitement
+moderate,30+,1,exams,"technical-help,study-skills",especially during remote learning.,cybersecurity,Lab Challenges
+light,30+,4,exams,technical-help,I have trouble asking for help when I don't understand the material.,proskills,Syntax Difficulty
+heavy,30+,1,exams,study-skills,I often feel anxious about my grades and performance in class.,infosys,Time Management Stress
+heavy,11-20,4,group-work,mental-health,I often feel anxious about my grades and performance in class.,proskills,Support Needed
+moderate,0-10,4,group-work,study-skills,I have trouble asking for help when I don't understand the material.,programming,Fear of Failure
+moderate,30+,4,group-work,work-life-balance,I feel isolated and lonely,infosys,Syntax Difficulty
+heavy,21-30,3,group-work,study-skills,I often feel anxious about my grades and performance in class.,cybersecurity,Fear of Failure
+light,30+,4,assignments,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,programming,Learning Excitement
+moderate,11-20,3,assignments,work-life-balance,I worry about my future and whether I'll be successful in my career.,proskills,Syntax Difficulty
+moderate,21-30,1,assignments,study-skills,I feel overwhelmed with all the assignments and exams coming up.,programming,Support Needed
+heavy,21-30,3,exams,"mental-health,work-life-balance,technical-help",I have trouble asking for help when I don't understand the material.,infosys,Learning Excitement
+moderate,30+,1,assignments,"mental-health,work-life-balance",especially during remote learning.,infosys,Lab Challenges
+moderate,0-10,5,exams,"technical-help,study-skills",especially during remote learning.,programming,Syntax Difficulty
+moderate,11-20,5,group-work,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,cybersecurity,Time Management Stress
+moderate,11-20,1,group-work,"mental-health,work-life-balance",especially during remote learning.,proskills,Lab Challenges
+heavy,30+,3,group-work,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,proskills,Learning Excitement
+moderate,30+,1,group-work,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,proskills,Time Management Stress
+heavy,30+,4,exams,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,programming,Fear of Failure
+light,30+,4,exams,mental-health,I often feel anxious about my grades and performance in class.,proskills,Time Management Stress
+heavy,21-30,3,group-work,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,proskills,Learning Excitement
+moderate,0-10,5,assignments,technical-help,I worry about my future and whether I'll be successful in my career.,proskills,Learning Excitement
+light,21-30,2,assignments,technical-help,I feel isolated and lonely,proskills,Fear of Failure
+moderate,11-20,5,group-work,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,infosys,Fear of Failure
+heavy,0-10,4,assignments,study-skills,I often feel anxious about my grades and performance in class.,infosys,Fear of Failure
+heavy,30+,5,group-work,work-life-balance,I worry about my future and whether I'll be successful in my career.,proskills,Learning Excitement
+heavy,30+,1,exams,mental-health,especially during remote learning.,proskills,Support Needed
+heavy,11-20,2,exams,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,proskills,Support Needed
+light,11-20,4,assignments,mental-health,I have trouble asking for help when I don't understand the material.,infosys,Syntax Difficulty
+heavy,11-20,3,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,programming,Syntax Difficulty
+moderate,30+,3,exams,"mental-health,work-life-balance",I feel isolated and lonely,proskills,Fear of Failure
+heavy,21-30,5,exams,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,infosys,Fear of Failure
+heavy,11-20,1,assignments,mental-health,I feel overwhelmed with all the assignments and exams coming up.,programming,Support Needed
+heavy,21-30,3,exams,"mental-health,work-life-balance,technical-help",especially during remote learning.,proskills,Support Needed
+heavy,0-10,2,group-work,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,infosys,Syntax Difficulty
+light,0-10,3,assignments,mental-health,I worry about my future and whether I'll be successful in my career.,infosys,Lab Challenges
+moderate,30+,1,exams,"technical-help,study-skills",especially during remote learning.,programming,Lab Challenges
+moderate,30+,1,group-work,"mental-health,work-life-balance",I feel like I'm falling behind compared to my classmates.,proskills,Lab Challenges
+heavy,0-10,4,group-work,"mental-health,work-life-balance,technical-help",I have trouble asking for help when I don't understand the material.,proskills,Syntax Difficulty
+heavy,30+,1,group-work,mental-health,I often feel anxious about my grades and performance in class.,programming,Learning Excitement
+light,11-20,2,assignments,technical-help,I worry about my future and whether I'll be successful in my career.,programming,Lab Challenges
+heavy,30+,5,exams,technical-help,especially during remote learning.,cybersecurity,Support Needed
+heavy,21-30,2,exams,work-life-balance,I worry about my future and whether I'll be successful in my career.,cybersecurity,Learning Excitement
+heavy,11-20,3,group-work,"mental-health,work-life-balance,technical-help",I feel like I'm falling behind compared to my classmates.,infosys,Time Management Stress
+heavy,30+,5,exams,mental-health,especially during remote learning.,cybersecurity,Time Management Stress
+heavy,11-20,2,assignments,study-skills,I feel isolated and lonely,infosys,Lab Challenges
+light,21-30,3,group-work,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,proskills,Learning Excitement
+moderate,11-20,1,assignments,study-skills,I have trouble asking for help when I don't understand the material.,programming,Support Needed
+moderate,11-20,2,group-work,technical-help,I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Lab Challenges
+moderate,0-10,4,group-work,"mental-health,work-life-balance",especially during remote learning.,proskills,Fear of Failure
+light,11-20,2,group-work,technical-help,I feel isolated and lonely,programming,Lab Challenges
+moderate,0-10,2,exams,technical-help,I have trouble asking for help when I don't understand the material.,cybersecurity,Fear of Failure
+light,11-20,4,group-work,study-skills,I worry about my future and whether I'll be successful in my career.,proskills,Fear of Failure
+heavy,0-10,1,assignments,study-skills,especially during remote learning.,infosys,Learning Excitement
+moderate,21-30,1,assignments,"technical-help,study-skills",I worry about my future and whether I'll be successful in my career.,infosys,Support Needed
+light,0-10,4,exams,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,cybersecurity,Syntax Difficulty
+heavy,30+,4,assignments,mental-health,I feel overwhelmed with all the assignments and exams coming up.,infosys,Time Management Stress
+heavy,11-20,2,exams,study-skills,especially during remote learning.,infosys,Syntax Difficulty
+heavy,30+,2,assignments,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,cybersecurity,Fear of Failure
+heavy,21-30,4,group-work,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,proskills,Support Needed
+heavy,30+,2,assignments,study-skills,I often feel anxious about my grades and performance in class.,infosys,Learning Excitement
+light,21-30,3,group-work,work-life-balance,I feel overwhelmed with all the assignments and exams coming up.,infosys,Learning Excitement
+light,30+,5,group-work,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,programming,Syntax Difficulty
+light,0-10,4,exams,"mental-health,work-life-balance",I feel isolated and lonely,cybersecurity,Syntax Difficulty
+light,30+,5,group-work,mental-health,especially during remote learning.,proskills,Time Management Stress
+heavy,11-20,3,group-work,technical-help,especially during remote learning.,cybersecurity,Lab Challenges
+moderate,30+,4,assignments,study-skills,I feel isolated and lonely,infosys,Learning Excitement
+moderate,30+,2,assignments,work-life-balance,I feel overwhelmed with all the assignments and exams coming up.,programming,Fear of Failure
+moderate,0-10,5,exams,work-life-balance,especially during remote learning.,cybersecurity,Fear of Failure
+moderate,0-10,3,assignments,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,cybersecurity,Learning Excitement
+heavy,11-20,1,assignments,work-life-balance,I have trouble asking for help when I don't understand the material.,proskills,Syntax Difficulty
+light,11-20,2,assignments,work-life-balance,I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+light,21-30,4,exams,work-life-balance,I feel isolated and lonely,proskills,Syntax Difficulty
+light,30+,3,group-work,technical-help,I feel isolated and lonely,proskills,Lab Challenges
+heavy,0-10,4,assignments,study-skills,I have trouble asking for help when I don't understand the material.,programming,Learning Excitement
+moderate,0-10,2,assignments,work-life-balance,especially during remote learning.,infosys,Lab Challenges
+heavy,11-20,1,group-work,"technical-help,study-skills",I feel overwhelmed with all the assignments and exams coming up.,programming,Fear of Failure
+moderate,11-20,2,exams,"mental-health,work-life-balance",I worry about my future and whether I'll be successful in my career.,proskills,Support Needed
+moderate,0-10,4,assignments,technical-help,I often feel anxious about my grades and performance in class.,programming,Time Management Stress
+light,11-20,1,assignments,"technical-help,study-skills",I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Fear of Failure
+heavy,21-30,5,group-work,mental-health,I feel isolated and lonely,cybersecurity,Support Needed
+moderate,0-10,1,exams,mental-health,I worry about my future and whether I'll be successful in my career.,infosys,Fear of Failure
+moderate,11-20,3,assignments,study-skills,I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+heavy,21-30,1,exams,technical-help,especially during remote learning.,infosys,Time Management Stress
+moderate,21-30,1,assignments,study-skills,I feel like I'm falling behind compared to my classmates.,proskills,Lab Challenges
+light,11-20,2,group-work,study-skills,I feel overwhelmed with all the assignments and exams coming up.,programming,Syntax Difficulty
+moderate,0-10,5,group-work,"technical-help,study-skills",I worry about my future and whether I'll be successful in my career.,cybersecurity,Fear of Failure
+heavy,21-30,5,assignments,mental-health,I feel overwhelmed with all the assignments and exams coming up.,proskills,Fear of Failure
+light,21-30,4,group-work,"mental-health,work-life-balance,technical-help",I feel isolated and lonely,programming,Fear of Failure
+heavy,21-30,1,assignments,"technical-help,study-skills",I worry about my future and whether I'll be successful in my career.,programming,Syntax Difficulty
+light,21-30,3,exams,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,infosys,Fear of Failure
+heavy,11-20,2,group-work,"technical-help,study-skills",I often feel anxious about my grades and performance in class.,cybersecurity,Lab Challenges
+heavy,30+,3,assignments,mental-health,I feel like I'm falling behind compared to my classmates.,programming,Syntax Difficulty
+light,21-30,1,exams,study-skills,I feel overwhelmed with all the assignments and exams coming up.,programming,Learning Excitement
+heavy,21-30,4,assignments,work-life-balance,especially during remote learning.,cybersecurity,Fear of Failure
+moderate,0-10,3,group-work,technical-help,especially during remote learning.,proskills,Learning Excitement
+moderate,11-20,3,assignments,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,infosys,Syntax Difficulty
+moderate,11-20,2,group-work,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,programming,Learning Excitement
+moderate,21-30,4,group-work,study-skills,I worry about my future and whether I'll be successful in my career.,programming,Lab Challenges
+light,21-30,4,group-work,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,cybersecurity,Syntax Difficulty
+moderate,11-20,4,exams,technical-help,I feel isolated and lonely,infosys,Time Management Stress
+heavy,21-30,4,group-work,study-skills,I feel isolated and lonely,programming,Syntax Difficulty
+heavy,11-20,2,assignments,"technical-help,study-skills",I feel like I'm falling behind compared to my classmates.,cybersecurity,Support Needed
+heavy,21-30,1,exams,study-skills,I often feel anxious about my grades and performance in class.,infosys,Time Management Stress
+heavy,21-30,4,assignments,work-life-balance,I often feel anxious about my grades and performance in class.,infosys,Lab Challenges
+light,11-20,5,assignments,technical-help,I often feel anxious about my grades and performance in class.,cybersecurity,Learning Excitement
+light,21-30,2,group-work,mental-health,especially during remote learning.,infosys,Learning Excitement
+heavy,11-20,1,exams,"technical-help,study-skills",I feel like I'm falling behind compared to my classmates.,proskills,Support Needed
+heavy,30+,1,assignments,work-life-balance,I often feel anxious about my grades and performance in class.,infosys,Time Management Stress
+light,30+,1,group-work,"mental-health,work-life-balance,technical-help",I feel overwhelmed with all the assignments and exams coming up.,proskills,Support Needed
+heavy,0-10,1,group-work,technical-help,I worry about my future and whether I'll be successful in my career.,cybersecurity,Syntax Difficulty
+moderate,0-10,2,assignments,technical-help,I have trouble asking for help when I don't understand the material.,proskills,Learning Excitement
+light,30+,2,exams,technical-help,especially during remote learning.,programming,Syntax Difficulty
+light,21-30,5,group-work,study-skills,I feel isolated and lonely,proskills,Syntax Difficulty
+heavy,0-10,5,assignments,technical-help,I worry about my future and whether I'll be successful in my career.,infosys,Syntax Difficulty
+moderate,21-30,1,assignments,technical-help,especially during remote learning.,programming,Syntax Difficulty
+light,30+,4,exams,mental-health,I worry about my future and whether I'll be successful in my career.,infosys,Learning Excitement
+light,30+,1,exams,mental-health,I feel isolated and lonely,cybersecurity,Time Management Stress
+heavy,11-20,1,group-work,mental-health,I often feel anxious about my grades and performance in class.,programming,Lab Challenges
+heavy,0-10,4,exams,technical-help,I worry about my future and whether I'll be successful in my career.,programming,Support Needed
+moderate,0-10,3,exams,technical-help,I feel overwhelmed with all the assignments and exams coming up.,infosys,Time Management Stress
+moderate,0-10,3,group-work,technical-help,I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Learning Excitement
+light,11-20,5,group-work,"mental-health,work-life-balance,technical-help",I feel like I'm falling behind compared to my classmates.,programming,Learning Excitement
+moderate,0-10,3,assignments,work-life-balance,especially during remote learning.,infosys,Lab Challenges
+light,30+,2,assignments,study-skills,especially during remote learning.,programming,Syntax Difficulty
+heavy,21-30,1,group-work,mental-health,I feel like I'm falling behind compared to my classmates.,cybersecurity,Fear of Failure
+moderate,11-20,3,group-work,work-life-balance,I feel isolated and lonely,cybersecurity,Fear of Failure
+moderate,0-10,3,assignments,"mental-health,work-life-balance",I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+heavy,0-10,2,assignments,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,proskills,Syntax Difficulty
+light,30+,3,exams,mental-health,I often feel anxious about my grades and performance in class.,infosys,Time Management Stress
+moderate,30+,2,exams,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,cybersecurity,Fear of Failure
+moderate,11-20,5,assignments,technical-help,especially during remote learning.,proskills,Syntax Difficulty
+heavy,30+,2,exams,study-skills,I often feel anxious about my grades and performance in class.,cybersecurity,Support Needed
+moderate,0-10,5,group-work,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,proskills,Fear of Failure
+moderate,0-10,2,exams,technical-help,I often feel anxious about my grades and performance in class.,programming,Time Management Stress
+heavy,21-30,4,exams,work-life-balance,I have trouble asking for help when I don't understand the material.,programming,Time Management Stress
+moderate,11-20,5,assignments,"mental-health,work-life-balance,technical-help",I feel isolated and lonely,infosys,Learning Excitement
+heavy,21-30,2,assignments,work-life-balance,I have trouble asking for help when I don't understand the material.,programming,Lab Challenges
+heavy,21-30,1,group-work,"mental-health,work-life-balance",I feel like I'm falling behind compared to my classmates.,programming,Support Needed
+moderate,11-20,5,exams,"technical-help,study-skills",especially during remote learning.,infosys,Lab Challenges
+moderate,0-10,2,assignments,"mental-health,work-life-balance,technical-help",especially during remote learning.,infosys,Fear of Failure
+heavy,30+,4,exams,mental-health,I feel isolated and lonely,proskills,Time Management Stress
+light,21-30,3,assignments,work-life-balance,I worry about my future and whether I'll be successful in my career.,programming,Support Needed
+moderate,0-10,5,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,cybersecurity,Support Needed
+heavy,11-20,2,exams,technical-help,I have trouble asking for help when I don't understand the material.,cybersecurity,Time Management Stress
+light,11-20,3,group-work,work-life-balance,I worry about my future and whether I'll be successful in my career.,programming,Time Management Stress
+light,30+,3,assignments,mental-health,I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Syntax Difficulty
+light,30+,2,group-work,"mental-health,work-life-balance,technical-help",I have trouble asking for help when I don't understand the material.,programming,Lab Challenges
+heavy,21-30,2,assignments,technical-help,I feel isolated and lonely,proskills,Learning Excitement
+heavy,11-20,2,exams,"mental-health,work-life-balance",especially during remote learning.,cybersecurity,Time Management Stress
+light,30+,4,exams,study-skills,I feel overwhelmed with all the assignments and exams coming up.,programming,Support Needed
+light,0-10,5,assignments,study-skills,I feel like I'm falling behind compared to my classmates.,cybersecurity,Learning Excitement
+light,21-30,4,assignments,"technical-help,study-skills",I worry about my future and whether I'll be successful in my career.,programming,Fear of Failure
+heavy,30+,4,exams,"mental-health,work-life-balance",I often feel anxious about my grades and performance in class.,programming,Syntax Difficulty
+moderate,11-20,3,assignments,work-life-balance,I feel isolated and lonely,cybersecurity,Learning Excitement
+heavy,0-10,5,assignments,work-life-balance,I worry about my future and whether I'll be successful in my career.,infosys,Lab Challenges
+light,0-10,4,exams,"mental-health,work-life-balance",I have trouble asking for help when I don't understand the material.,cybersecurity,Learning Excitement
+light,11-20,5,assignments,study-skills,especially during remote learning.,cybersecurity,Fear of Failure
+heavy,21-30,1,assignments,"technical-help,study-skills",I feel overwhelmed with all the assignments and exams coming up.,proskills,Fear of Failure
+heavy,30+,1,assignments,study-skills,I have trouble asking for help when I don't understand the material.,cybersecurity,Syntax Difficulty
+heavy,30+,5,group-work,mental-health,I worry about my future and whether I'll be successful in my career.,cybersecurity,Time Management Stress
+moderate,21-30,3,exams,technical-help,especially during remote learning.,infosys,Fear of Failure
+light,0-10,3,group-work,technical-help,I often feel anxious about my grades and performance in class.,infosys,Support Needed
+moderate,0-10,2,group-work,mental-health,I have trouble asking for help when I don't understand the material.,proskills,Syntax Difficulty
+light,21-30,2,exams,mental-health,I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+moderate,21-30,1,assignments,work-life-balance,I worry about my future and whether I'll be successful in my career.,proskills,Time Management Stress
+light,30+,4,group-work,technical-help,I often feel anxious about my grades and performance in class.,programming,Support Needed
+moderate,11-20,3,group-work,mental-health,I feel overwhelmed with all the assignments and exams coming up.,proskills,Time Management Stress
+light,30+,1,group-work,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,cybersecurity,Syntax Difficulty
+light,21-30,1,group-work,study-skills,I feel like I'm falling behind compared to my classmates.,proskills,Support Needed
+moderate,11-20,2,assignments,study-skills,I worry about my future and whether I'll be successful in my career.,cybersecurity,Fear of Failure
+moderate,21-30,2,group-work,"mental-health,work-life-balance,technical-help",I often feel anxious about my grades and performance in class.,programming,Learning Excitement
+moderate,30+,2,group-work,technical-help,I feel like I'm falling behind compared to my classmates.,infosys,Support Needed
+light,30+,5,group-work,"mental-health,work-life-balance",I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Lab Challenges
+moderate,30+,4,assignments,work-life-balance,I feel overwhelmed with all the assignments and exams coming up.,programming,Learning Excitement
+light,11-20,1,assignments,"mental-health,work-life-balance",I feel like I'm falling behind compared to my classmates.,proskills,Fear of Failure
+moderate,21-30,5,exams,"mental-health,work-life-balance,technical-help",I feel overwhelmed with all the assignments and exams coming up.,infosys,Lab Challenges
+moderate,21-30,5,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,cybersecurity,Support Needed
+light,30+,4,group-work,work-life-balance,I feel overwhelmed with all the assignments and exams coming up.,cybersecurity,Support Needed
+light,21-30,1,group-work,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,proskills,Support Needed
+light,30+,3,exams,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,programming,Support Needed
+heavy,0-10,3,group-work,"mental-health,work-life-balance,technical-help",I worry about my future and whether I'll be successful in my career.,cybersecurity,Syntax Difficulty
+heavy,30+,1,exams,study-skills,I have trouble asking for help when I don't understand the material.,proskills,Syntax Difficulty
+moderate,0-10,3,group-work,technical-help,I have trouble asking for help when I don't understand the material.,programming,Syntax Difficulty
+moderate,21-30,4,group-work,technical-help,I feel like I'm falling behind compared to my classmates.,proskills,Learning Excitement
+light,0-10,2,exams,work-life-balance,especially during remote learning.,proskills,Support Needed
+light,30+,1,assignments,"technical-help,study-skills",I have trouble asking for help when I don't understand the material.,proskills,Learning Excitement
+moderate,21-30,3,assignments,mental-health,I often feel anxious about my grades and performance in class.,cybersecurity,Support Needed
+light,30+,5,assignments,technical-help,I feel like I'm falling behind compared to my classmates.,programming,Support Needed
+light,21-30,1,exams,work-life-balance,I feel like I'm falling behind compared to my classmates.,programming,Time Management Stress
+heavy,21-30,4,exams,study-skills,I feel like I'm falling behind compared to my classmates.,infosys,Learning Excitement
+light,21-30,3,assignments,mental-health,I feel isolated and lonely,cybersecurity,Time Management Stress

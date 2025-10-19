@@ -1,0 +1,34 @@
+{
+  "id": 1749043205762,
+  "submittedAt": "2025-06-04T13:20:05.762Z",
+  "responses": {
+    "personalInfo": {
+      "age": "26-35",
+      "gender": "male",
+      "occupation": "unemployed"
+    },
+    "physicalHealth": {
+      "physicalHealth": "5",
+      "sleepHours": "less-than-4",
+      "exerciseFrequency": "weekly"
+    },
+    "mentalHealth": {
+      "stressLevel": "5",
+      "depressionFrequency": "nearly-every",
+      "lifeSatisfaction": "6"
+    },
+    "lifestyle": {
+      "socialQuality": "1",
+      "socialFrequency": "never",
+      "substances": [
+        "none"
+      ],
+      "screenTime": "less-than-1"
+    },
+    "summary": {
+      "additionalComments": "test",
+      "receiveRecommendations": true
+    }
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36"
+}

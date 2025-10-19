@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script type="module" src="main.js"></script>
+  <title>MentiAI - Profile Information</title>
+</head>
+<body x-data="profileApp()" x-init="init()">
+  <header>
+    <script src="chat-widget.js"></script>
+    <script src="notification.js"></script>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="my-progress.html">My Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar" x-text="userInitials"></div>
+        <span x-text="userName"></span>
+      </a>
+      <button @click="logout()" class="btn btn-logout">Logout</button>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-sidebar">
+      <div class="profile-menu">
+        <a href="profile.html" class="profile-menu-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile Information</span>
+        </a>
+        <a href="account-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Account Settings</span>
+        </a>
+        <a href="notification-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Notification Settings</span>
+        </a>
+        <a href="privacy-security.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Privacy & Security</span>
+        </a>
+        <a href="mydata.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>My Data</span>
+        </a>
+        <a href="help-support.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Help & Support</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="section-header">
+        <h2>Profile Information</h2>
+        <button 
+          @click="toggleEdit()" 
+          :class="isEditing ? 'btn btn-primary' : 'btn btn-outline'"
+          class="btn"
+        >
+          <span x-text="isEditing ? 'Save Changes' : 'Edit Profile'"></span>
+        </button>
+      </div>
+
+      <!-- Success Message -->
+      <div x-show="showSuccess" x-transition class="alert alert-success" style="margin-bottom: 1rem;">
+        Profile updated successfully!
+      </div>
+
+      <div class="profile-details">
+        <div class="profile-avatar-section">
+          <div class="profile-avatar-large">
+            <div class="avatar-large" x-text="userInitials"></div>
+          </div>
+          <button @click="changeAvatar()" class="change-avatar-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            Change Photo
+          </button>
+        </div>
+
+        <div class="settings-sections">
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>Personal Information</h3>
+              <p>Your basic profile information</p>
+            </div>
+            <div class="settings-card-content">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <input 
+                    type="text" 
+                    id="firstName" 
+                    class="form-control" 
+                    x-model="profile.firstName"
+                    :readonly="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <input 
+                    type="text" 
+                    id="lastName" 
+                    class="form-control" 
+                    x-model="profile.lastName"
+                    :readonly="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input 
+                    type="email" 
+                    id="email" 
+                    class="form-control" 
+                    x-model="profile.email"
+                    :readonly="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input 
+                    type="tel" 
+                    id="phone" 
+                    class="form-control" 
+                    x-model="profile.phone"
+                    :readonly="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="bio">Bio</label>
+                <textarea 
+                  id="bio" 
+                  class="form-control" 
+                  rows="4"
+                  x-model="profile.bio"
+                  :readonly="!isEditing"
+                  :class="{ 'editing': isEditing }"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>Academic Information</h3>
+              <p>Your university and study details</p>
+            </div>
+            <div class="settings-card-content">
+              <div class="form-group">
+                <label for="university">University</label>
+                <input 
+                  type="text" 
+                  id="university" 
+                  class="form-control" 
+                  x-model="profile.university"
+                  :readonly="!isEditing"
+                  :class="{ 'editing': isEditing }"
+                >
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="major">Major/Program</label>
+                  <input 
+                    type="text" 
+                    id="major" 
+                    class="form-control" 
+                    x-model="profile.major"
+                    :readonly="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="year">Year Level</label>
+                  <select 
+                    id="year" 
+                    class="form-control"
+                    x-model="profile.year"
+                    :disabled="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="student-id">Student ID</label>
+                  <input 
+                    type="text" 
+                    id="student-id" 
+                    class="form-control" 
+                    x-model="profile.studentId"
+                    :readonly="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="expected-graduation">Expected Graduation</label>
+                  <input 
+                    type="text" 
+                    id="expected-graduation" 
+                    class="form-control" 
+                    x-model="profile.expectedGraduation"
+                    :readonly="!isEditing"
+                    :class="{ 'editing': isEditing }"
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cancel Button (shown only when editing) -->
+          <div x-show="isEditing" x-transition class="form-actions" style="text-align: right; margin-top: 1rem;">
+            <button @click="cancelEdit()" class="btn btn-outline">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function profileApp() {
+      return {
+        isEditing: false,
+        showSuccess: false,
+        userName: 'Guest',
+        userInitials: 'G',
+        profile: {
+          firstName: '',
+          lastName: '',
+          email: '',
+          phone: '+61 423 456 789',
+          bio: 'Computer Science student focusing on AI and machine learning. Interested in developing mental health solutions for students.',
+          university: 'Melbourne University of Technology',
+          major: 'Computer Science',
+          year: '3rd Year',
+          studentId: 'S2024789',
+          expectedGraduation: 'December 2025'
+        },
+        originalProfile: {},
+
+        async init() {
+          // Check if user is logged in
+          const username = localStorage.getItem('mentiai_username');
+          const userDataStr = localStorage.getItem('mentiai_userdata');
+          
+          if (!username || !userDataStr) {
+            // Redirect to login if not authenticated
+            window.location.href = 'login-student.html';
+            return;
+          }
+
+          try {
+            // Try to get real user data from backend
+            const res = await fetch('http://localhost:3000/api/user/real-data');
+            if (res.ok) {
+              const data = await res.json();
+              if (data.success && data.user) {
+                this.loadRealUserData(data.user);
+                console.log("✅ Profile loaded with real user data:", data.user);
+                return;
+              }
+            }
+          } catch (error) {
+            console.log('Using fallback user data from localStorage');
+          }
+
+          // Fallback to localStorage data
+          this.loadLocalStorageData(userDataStr);
+          
+          // Initialize chat widget if available
+          if (typeof initMentiAIChat === 'function') {
+            initMentiAIChat();
+          }
+        },
+
+        loadRealUserData(userData) {
+          this.userName = userData.fullName;
+          this.userInitials = userData.firstname.charAt(0) + userData.lastname.charAt(0);
+          
+          this.profile.firstName = userData.firstname;
+          this.profile.lastName = userData.lastname;
+          this.profile.email = userData.email;
+          this.profile.username = userData.username;
+        },
+
+        loadLocalStorageData(userDataStr) {
+          const userArray = JSON.parse(userDataStr);
+          // userArray format: [username, password, email, firstname, lastname, admin]
+          this.userName = `${userArray[3]} ${userArray[4]}`;
+          this.userInitials = userArray[3].charAt(0) + userArray[4].charAt(0);
+          
+          this.profile.firstName = userArray[3];
+          this.profile.lastName = userArray[4];
+          this.profile.email = userArray[2];
+          this.profile.username = userArray[0];
+        },
+
+        toggleEdit() {
+          if (this.isEditing) {
+            this.saveProfile();
+          } else {
+            this.startEdit();
+          }
+        },
+
+        startEdit() {
+          // Store original values for cancellation
+          this.originalProfile = JSON.parse(JSON.stringify(this.profile));
+          this.isEditing = true;
+        },
+
+        saveProfile() {
+          // Simulate saving to backend
+          this.isEditing = false;
+          this.showSuccess = true;
+          
+          // Update user display name
+          this.userName = `${this.profile.firstName} ${this.profile.lastName}`;
+          this.userInitials = this.profile.firstName.charAt(0) + this.profile.lastName.charAt(0);
+          
+          // Update localStorage with new data
+          const userDataStr = localStorage.getItem('mentiai_userdata');
+          if (userDataStr) {
+            const userArray = JSON.parse(userDataStr);
+            userArray[2] = this.profile.email; // Update email
+            userArray[3] = this.profile.firstName; // Update firstname
+            userArray[4] = this.profile.lastName; // Update lastname
+            localStorage.setItem('mentiai_userdata', JSON.stringify(userArray));
+          }
+
+          // Hide success message after 3 seconds
+          setTimeout(() => {
+            this.showSuccess = false;
+          }, 3000);
+
+          console.log('Profile saved:', this.profile);
+        },
+
+        cancelEdit() {
+          // Restore original values
+          this.profile = JSON.parse(JSON.stringify(this.originalProfile));
+          this.isEditing = false;
+        },
+
+        changeAvatar() {
+          // Create file input for avatar upload
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.accept = 'image/*';
+          input.addEventListener('change', (event) => {
+            if (event.target.files[0]) {
+              console.log('Avatar file selected:', event.target.files[0]);
+              alert('Avatar upload functionality would be implemented here');
+            }
+          });
+          input.click();
+        },
+
+        logout() {
+          localStorage.removeItem('mentiai_username');
+          localStorage.removeItem('mentiai_userdata');
+          window.location.href = 'login-student.html';
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[
+  {
+    "first_name": "Alessio",
+    "last_name": "Natale",
+    "email": "fakeemail@email.com",
+    "username": "Username4",
+    "password": "$2b$10$k0XH1MatyNyyWPITJmWVAubMon97LqyhXWPg9w.Jlm8XwFYAc6e5e",
+    "last_login": "2025-08-27T10:22:09.690Z"
+  },
+  {
+    "first_name": "Aaron",
+    "last_name": "Hussain",
+    "email": "test@gmail.com",
+    "username": "TestUsername",
+    "password": "$2b$10$jb8JCz8X3NNBKlGEVaTrzOtU7fvUMqxQoEPTBsjJ4lE6vf5kY3tyq"
+  },
+  {
+    "id": "1757327819231",
+    "first_name": "Alessio",
+    "last_name": "Natale",
+    "email": "alessio@email.com",
+    "username": "NewUsername",
+    "password": "$2b$12$ZDwFvlfqkpOrpocwKoZqn.2fvHfEBS6vWdMP2aE7ZAsMuYtRDcwcO",
+    "created_at": "2025-09-08T10:36:59.231Z",
+    "verified": false,
+    "role": "student"
+  }
+]

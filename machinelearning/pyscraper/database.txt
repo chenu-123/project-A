@@ -1,0 +1,61 @@
+CREATE DATABASE testing;
+CREATE USER testing IDENTIFIED BY 'testing';
+GRANT ALL PRIVILEGES ON testing.* TO 'testing';
+USE testing;
+
+CREATE TABLE users (
+    uuid VARCHAR(36) DEFAULT (UUID()) PRIMARY KEY NOT NULL,
+    date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    disabled BOOLEAN DEFAULT FALSE,
+    username VARCHAR(32) NOT NULL,
+    password VARCHAR(32) NOT NULL,
+    email VARCHAR(32) NOT NULL,
+    firstname VARCHAR(32) NOT NULL,
+    lastname VARCHAR(32) NOT NULL,
+    admin BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE userdata (
+    uuid VARCHAR(36) DEFAULT UUID() PRIMARY KEY NOT NULL,
+    date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    disabled BOOLEAN DEFAULT FALSE,
+    useruuid VARCHAR(36) NOT NULL,
+    datatype VARCHAR(32) NOT NULL,
+    message VARCHAR(4096) NOT NULL,
+    FOREIGN KEY (useruuid) REFERENCES users(uuid)
+);
+
+CREATE TABLE usersession (
+    uuid VARCHAR(36) DEFAULT UUID() PRIMARY KEY NOT NULL,
+    date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    disabled BOOLEAN DEFAULT FALSE,
+    useruuid VARCHAR(36) NOT NULL,
+    FOREIGN KEY (useruuid) REFERENCES users(uuid)
+);
+
+Create and return user UUID
+
+INSERT INTO users (username, password, email, firstname, lastname, admin) VALUES ("admin", "admin", "admin@admin", "admin", "admin", True);
+
+INSERT INTO users (username, password, email, firstname, lastname, admin) VALUES ('test', 'test', 'test@test', 'test', 'test', 'True');
+
+
+SELECT uuid FROM users ORDER BY date DESC;
+
+Auth User
+
+SELECT uuid FROM users WHERE username = "admin" AND password = "admin";
+
+INSERT INTO usersession (useruuid) VALUES (useruuid);
+
+SELECT uuid FROM usersession WHERE useruuid = uuid ORDER BY date DESC;
+
+
+http://127.0.0.1:8000/db/authenticate/admin/admin
+
+043d60e4-9da4-11f0-8772-c2c38b6f885f
+
+http://127.0.0.1:8000/db/search/user/043d60e4-9da4-11f0-8772-c2c38b6f885f/ti
+http://127.0.0.1:8000/db/create/user/043d60e4-9da4-11f0-8772-c2c38b6f885f/tim/pwd/tr@local/tim/rab/0
+
+83e2240d-9da4-11f0-8772-c2c38b6f885f

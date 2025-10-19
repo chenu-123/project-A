@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <title>MentiAI - Notification Settings</title>
+</head>
+<body>
+  <header>
+    <script src="chat-widget.js"></script>
+     <script src="notification.js"></script>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+         <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="my-progress.html">My Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar">JS</div>
+        <span>James Smith</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-sidebar">
+      <div class="profile-menu">
+        <a href="profile.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile Information</span>
+        </a>
+        <a href="account-settings.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Account Settings</span>
+        </a>
+        <a href="notification-settings.html" class="profile-menu-item active">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Notification Settings</span>
+        </a>
+        <a href="privacy-security.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Privacy & Security</span>
+        </a>
+        <a href="mydata.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <span>My Data</span>
+        </a>
+        <a href="help-support.html" class="profile-menu-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span>Help & Support</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="section-header">
+        <h2>Notification Settings</h2>
+        <p style="margin: 0; color: var(--text-light);">Manage how and when you receive notifications</p>
+      </div>
+
+      <div class="settings-sections">
+        <!-- Email Notifications -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Email Notifications</h3>
+            <p>Choose which email notifications you'd like to receive</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="notification-category">
+              <h4>Wellness & Surveys</h4>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Weekly Survey Reminders</div>
+                  <div class="setting-description">Get reminded to complete your weekly wellness check-in</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="survey-email" class="toggle-input" checked>
+                  <label for="survey-email" class="toggle-label"></label>
+                </div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Progress Updates</div>
+                  <div class="setting-description">Receive weekly summaries of your mental health progress</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="progress-email" class="toggle-input" checked>
+                  <label for="progress-email" class="toggle-label"></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="notification-category">
+              <h4>Resources & Content</h4>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">New Resources</div>
+                  <div class="setting-description">Get notified when new mental health resources are added</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="resources-email" class="toggle-input">
+                  <label for="resources-email" class="toggle-label"></label>
+                </div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Personalized Recommendations</div>
+                  <div class="setting-description">Receive curated content based on your wellness goals</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="recommendations-email" class="toggle-input" checked>
+                  <label for="recommendations-email" class="toggle-label"></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="notification-category">
+              <h4>System Updates</h4>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Security Alerts</div>
+                  <div class="setting-description">Important security notifications about your account</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="security-email" class="toggle-input" checked disabled>
+                  <label for="security-email" class="toggle-label"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Push Notifications -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Push Notifications</h3>
+            <p>Manage browser and mobile notifications</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="setting-item">
+              <div class="setting-info">
+                <div class="setting-title">Enable Push Notifications</div>
+                <div class="setting-description">Allow MentiAI to send you notifications through your browser</div>
+              </div>
+              <button class="btn btn-primary" id="enable-push">Enable Notifications</button>
+            </div>
+
+            <div class="notification-settings-disabled" id="push-settings">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Survey Reminders</div>
+                  <div class="setting-description">Daily check-in reminders</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="survey-push" class="toggle-input" disabled>
+                  <label for="survey-push" class="toggle-label"></label>
+                </div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Stress Alerts</div>
+                  <div class="setting-description">Get notified when stress levels are elevated</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="stress-push" class="toggle-input" disabled>
+                  <label for="stress-push" class="toggle-label"></label>
+                </div>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Motivational Messages</div>
+                  <div class="setting-description">Positive reminders throughout the day</div>
+                </div>
+                <div class="toggle-switch">
+                  <input type="checkbox" id="motivation-push" class="toggle-input" disabled>
+                  <label for="motivation-push" class="toggle-label"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Schedule -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Notification Schedule</h3>
+            <p>Set your preferred times for receiving notifications</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="schedule-setting">
+              <div class="setting-info">
+                <div class="setting-title">Quiet Hours</div>
+                <div class="setting-description">Set times when you don't want to receive notifications</div>
+              </div>
+              <div class="time-range-picker">
+                <div class="time-input-group">
+                  <label>From:</label>
+                  <input type="time" class="form-control time-input" value="22:00">
+                </div>
+                <div class="time-input-group">
+                  <label>To:</label>
+                  <input type="time" class="form-control time-input" value="08:00">
+                </div>
+              </div>
+            </div>
+
+            <div class="schedule-setting">
+              <div class="setting-info">
+                <div class="setting-title">Survey Reminder Time</div>
+                <div class="setting-description">When would you like to be reminded to complete your daily check-in?</div>
+              </div>
+              <select class="form-control" style="width: auto;">
+                <option>9:00 AM</option>
+                <option>12:00 PM</option>
+                <option>3:00 PM</option>
+                <option>6:00 PM</option>
+                <option>9:00 PM</option>
+              </select>
+            </div>
+
+            <div class="schedule-setting">
+              <div class="setting-info">
+                <div class="setting-title">Weekend Notifications</div>
+                <div class="setting-description">Receive notifications on weekends</div>
+              </div>
+              <div class="toggle-switch">
+                <input type="checkbox" id="weekend-notifications" class="toggle-input">
+                <label for="weekend-notifications" class="toggle-label"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification History -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3>Notification History</h3>
+            <p>Recent notifications sent to you</p>
+          </div>
+          <div class="settings-card-content">
+            <div class="notification-history">
+              <div class="history-item">
+                <div class="history-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11H5a2 2 0 0 0-2 2v3c0 .55.45 1 1 1h4v-6zM20 12h-4v6h4c.55 0 1-.45 1-1v-3a2 2 0 0 0-2-2z"></path>
+                    <path d="M15 7v6h4l-4-6z"></path>
+                    <path d="M9 7v6H5l4-6z"></path>
+                  </svg>
+                </div>
+                <div class="history-content">
+                  <div class="history-title">Weekly Survey Reminder</div>
+                  <div class="history-description">Your weekly wellness survey is now available</div>
+                  <div class="history-time">2 hours ago</div>
+                </div>
+                <div class="history-status delivered">Email</div>
+              </div>
+
+              <div class="history-item">
+                <div class="history-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14,2 14,8 20,8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10,9 9,9 8,9"></polyline>
+                  </svg>
+                </div>
+                <div class="history-content">
+                  <div class="history-title">New Resource Added</div>
+                  <div class="history-description">Exam stress management guide added to Resources</div>
+                  <div class="history-time">1 day ago</div>
+                </div>
+                <div class="history-status delivered">Email</div>
+              </div>
+
+              <div class="history-item">
+                <div class="history-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                  </svg>
+                </div>
+                <div class="history-content">
+                  <div class="history-title">Progress Update</div>
+                  <div class="history-description">You've made great progress in stress management this month!</div>
+                  <div class="history-time">3 days ago</div>
+                </div>
+                <div class="history-status delivered">Email</div>
+              </div>
+            </div>
+
+            <div class="notification-stats">
+              <div class="stat-item">
+                <div class="stat-number">47</div>
+                <div class="stat-label">Total Sent</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">45</div>
+                <div class="stat-label">Delivered</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">32</div>
+                <div class="stat-label">Opened</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize chat widget
+      if (typeof initMentiAIChat === 'function') {
+        initMentiAIChat();
+      }
+
+      // Handle push notification permission
+      const enablePushBtn = document.getElementById('enable-push');
+      const pushSettings = document.getElementById('push-settings');
+
+      // Check if notifications are already enabled
+      if (Notification.permission === 'granted') {
+        enablePushBtn.textContent = 'Notifications Enabled';
+        enablePushBtn.classList.remove('btn-primary');
+        enablePushBtn.classList.add('btn-secondary');
+        enablePushBtn.disabled = true;
+        pushSettings.classList.remove('notification-settings-disabled');
+
+        // Enable the push notification toggles
+        const pushToggles = pushSettings.querySelectorAll('.toggle-input');
+        pushToggles.forEach(toggle => {
+          toggle.disabled = false;
+        });
+      }
+
+      enablePushBtn.addEventListener('click', function() {
+        if (Notification.permission === 'default') {
+          Notification.requestPermission().then(function(permission) {
+            if (permission === 'granted') {
+              enablePushBtn.textContent = 'Notifications Enabled';
+              enablePushBtn.classList.remove('btn-primary');
+              enablePushBtn.classList.add('btn-secondary');
+              enablePushBtn.disabled = true;
+              pushSettings.classList.remove('notification-settings-disabled');
+
+              // Enable the push notification toggles
+              const pushToggles = pushSettings.querySelectorAll('.toggle-input');
+              pushToggles.forEach(toggle => {
+                toggle.disabled = false;
+              });
+
+              // Show success message
+              new Notification('MentiAI Notifications Enabled', {
+                body: 'You will now receive push notifications from MentiAI.',
+                icon: '/favicon.ico'
+              });
+            }
+          });
+        }
+      });
+
+      // Handle all toggle switches
+      const toggles = document.querySelectorAll('.toggle-input:not([disabled])');
+      toggles.forEach(toggle => {
+        toggle.addEventListener('change', function() {
+          console.log(`${this.id} toggled:`, this.checked);
+          // Here you would save the preference to your backend
+
+          // Show a brief feedback
+          const settingItem = this.closest('.setting-item');
+          const originalBg = settingItem.style.backgroundColor;
+          settingItem.style.backgroundColor = 'rgba(79, 70, 229, 0.1)';
+          setTimeout(() => {
+            settingItem.style.backgroundColor = originalBg;
+          }, 300);
+        });
+      });
+
+      // Handle time inputs
+      const timeInputs = document.querySelectorAll('.time-input');
+      timeInputs.forEach(input => {
+        input.addEventListener('change', function() {
+          console.log('Quiet hours updated:', this.value);
+          // Save to backend
+        });
+      });
+
+      // Handle survey reminder time
+      const surveyTimeSelect = document.querySelector('select');
+      surveyTimeSelect.addEventListener('change', function() {
+        console.log('Survey reminder time updated:', this.value);
+        // Save to backend
+      });
+    });
+  </script>
+</body>
+</html>

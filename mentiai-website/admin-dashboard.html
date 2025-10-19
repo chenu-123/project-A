@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    textarea {
+      resize: none;
+    }
+    .loader {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      border: 4px solid #ddd;
+      border-top-color: #0d6efd;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+    <h1 class="mb-4 fw-bold">⚡ Admin Dashboard</h1>
+
+    <!-- ML Text Analysis -->
+    <div class="card p-4 mb-4">
+      <h3 class="h5 mb-3">🧠 ML Text Analysis</h3>
+      <textarea id="textInput" class="form-control mb-3" rows="4" placeholder="Enter text for analysis..."></textarea>
+      <div class="d-flex gap-2 mb-3">
+        <button class="btn btn-primary" onclick="analyzeText()">Run Analysis</button>
+        <button class="btn btn-secondary" onclick="clearText()">Clear</button>
+      </div>
+      <div id="results"></div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h3 class="h6 mb-3">👥 User Growth</h3>
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card p-4">
+          <h3 class="h6 mb-3">📊 Sentiment Breakdown</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Tools -->
+    <div class="card p-4">
+      <h3 class="h5 mb-3">⚙️ Admin Tools</h3>
+      <button class="btn btn-outline-secondary me-2">View Users</button>
+      <button class="btn btn-outline-secondary">View Analytics</button>
+    </div>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // -------------------- GLOBAL VARIABLES --------------------
+    let lineChartInstance;
+    let pieChartInstance;
+    let analyzedTexts = [];
+
+    // -------------------- UPDATE CHARTS --------------------
+    async function updateCharts() {
+      // --- Line Chart: User Growth ---
+      const lineCtx = document.getElementById("lineChart").getContext("2d");
+      try {
+        const response = await fetch("http://localhost:3000/api/users/all");
+        const data = await response.json();
+        const userCount = data.users.length;
+
+        const labels = ["Week 1", "Week 2", "Week 3", "Week 4"];
+        const dataset = [Math.floor(userCount*0.25), Math.floor(userCount*0.5), Math.floor(userCount*0.75), userCount];
+
+        if (lineChartInstance) lineChartInstance.destroy();
+        lineChartInstance = new Chart(lineCtx, {
+          type: "line",
+          data: { labels, datasets: [{ label: "Users", data: dataset, borderColor: "#0d6efd", backgroundColor: "rgba(13,110,253,0.2)", tension: 0.4, fill: true }] },
+          options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+      } catch (err) {
+        console.error("Error fetching user data:", err);
+      }
+
+      // --- Pie Chart: Sentiment Breakdown ---
+      const pieCtx = document.getElementById("pieChart").getContext("2d");
+
+      let positive=0, neutral=0, negative=0;
+      const posWords = ['good','great','excellent','amazing','happy','love','best','awesome','fantastic'];
+      const negWords = ['bad','terrible','awful','hate','worst','sad','angry','horrible','disappointing'];
+
+      analyzedTexts.forEach(text => {
+        const words = text.toLowerCase().split(/\s+/);
+        let pos=0, neg=0;
+        words.forEach(w => { const clean=w.replace(/[^a-zA-Z]/g,''); if(posWords.includes(clean)) pos++; if(negWords.includes(clean)) neg++; });
+        if(pos>neg) positive++;
+        else if(neg>pos) negative++;
+        else neutral++;
+      });
+
+      if(pieChartInstance) pieChartInstance.destroy();
+      pieChartInstance = new Chart(pieCtx, {
+        type: "pie",
+        data: { labels: ["Positive","Neutral","Negative"], datasets:[{ data:[positive,neutral,negative], backgroundColor:["#4ade80","#60a5fa","#f87171"] }] },
+        options: { responsive:true }
+      });
+    }
+
+    // -------------------- TEXT ANALYSIS --------------------
+    async function analyzeText() {
+      const text = document.getElementById("textInput").value;
+      const resultsDiv = document.getElementById("results");
+      if(!text.trim()){ resultsDiv.innerHTML='<div class="alert alert-warning text-center">⚠️ Please enter some text first.</div>'; return; }
+
+      resultsDiv.innerHTML=`<div class="text-center"><div class="loader"></div><p>Analyzing...</p></div>`;
+
+      try {
+        const response = await fetch("http://localhost:3000/api/analyze-text", {
+          method:"POST",
+          headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ text })
+        });
+        const result = await response.json();
+        if(result.success){
+          analyzedTexts.push(text); // store text for pie chart
+          resultsDiv.innerHTML=`<div class="alert alert-info">
+            <strong>Sentiment:</strong> ${result.analysis.sentiment}<br>
+            <strong>Confidence:</strong> ${(result.analysis.confidence*100).toFixed(1)}%<br>
+            <strong>Word Count:</strong> ${result.analysis.wordCount}<br>
+            ${result.analysis.keywords ? `<strong>Keywords:</strong> ${result.analysis.keywords.join(", ")}` : ""}
+          </div>`;
+          updateCharts(); // update pie chart
+        } else {
+          resultsDiv.innerHTML=`<div class="alert alert-danger text-center">❌ Error: ${result.message}</div>`;
+        }
+      } catch(err){
+        resultsDiv.innerHTML=`<div class="alert alert-danger text-center">❌ Error: ${err.message}</div>`;
+      }
+    }
+
+    function clearText(){
+      document.getElementById("textInput").value="";
+      document.getElementById("results").innerHTML="";
+    }
+
+    // Initial chart load
+    updateCharts();
+  </script>
+</body>
+</html>

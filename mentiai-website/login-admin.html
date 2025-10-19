@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Login - MentiAI</title>
+  <link href="styles.css" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body x-data="loginApp()">
+  <main>
+    <form @submit.prevent="handleSubmit">
+      <div class="container">
+        <h1>Administrator Login</h1>
+
+        <label for="uname"><b>Username</b></label>
+        <input type="text" placeholder="Enter Username" x-model="formData.username" required>
+
+        <label for="psw"><b>Password</b></label>
+        <input type="password" placeholder="Enter Password" x-model="formData.password" required>
+
+        <div class="error-message" x-show="generalError" x-text="generalError"></div>
+
+        <button type="submit" class="btn btn-primary" :disabled="isSubmitting">
+          <span x-show="!isSubmitting">Login</span>
+          <span x-show="isSubmitting">Logging in...</span>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    function loginApp() {
+      return {
+        isSubmitting: false,
+        generalError: '',
+        formData: { username: '', password: '' },
+
+        async handleSubmit() {
+          this.generalError = '';
+          this.isSubmitting = true;
+
+          try {
+              const response = await fetch(`http://127.0.0.1:8000/db/authenticate/${this.formData.username}/${this.formData.password}`);
+              const data = await response.json();
+              console.log('Login response:', data);
+
+              if (!data.error && data.returnValue) {
+                  const sessionUUID = data.returnValue; // this is the admin sessionUUID
+
+                  // Store sessionUUID stored in a cookie and localStorage
+                  document.cookie = `sessionUUID=${sessionUUID}; path=/; max-age=${7*24*60*60}`;
+                  localStorage.setItem('sessionUUID', sessionUUID);
+
+                  // Redirects to admin dashboard; valid session token created allowing authentication
+                  window.location.href = 'admin-dashboard.html';
+              } else {
+                  this.generalError = data.errorMessage || "Login failed.";
+              }
+          } catch (err) {
+              console.error(err);
+              this.generalError = 'Network error. Please try again.';
+          } finally {
+              this.isSubmitting = false;
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

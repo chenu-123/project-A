@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <title>Survey - MentiAI</title>
+</head>
+<body>
+  <header>
+    <script src="chat-widget.js"></script>
+    <script src="notification.js"></script>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="#" class="active">Survey</a></li>
+        <li><a href="my-progress.html">My Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar">JS</div>
+        <span>James Smith</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <h1 style="text-align: center;">Wellbeing Assessment</h1>
+    <p style="text-align: center;">Complete this comprehensive survey to help us understand your current wellbeing status and provide personalized recommendations.</p>
+
+    <div class="survey-container">
+      <div class="survey-intro card">
+        <h2>Welcome to Your Wellbeing Journey</h2>
+        <p>This survey takes approximately 10-15 minutes to complete. Your responses are confidential and will help us provide you with personalized insights and recommendations.</p>
+        <div class="survey-stats">
+          <div class="stat-item">
+            <span class="stat-number">5</span>
+            <span class="stat-label">Sections</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">10-15</span>
+            <span class="stat-label">Minutes</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Confidential</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Stepper -->
+      <div class="stepper">
+        <div class="step active" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-label">Personal Info</div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-label">Academic</div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-number">3</div>
+          <div class="step-label">Mental Health</div>
+        </div>
+        <div class="step" data-step="4">
+          <div class="step-number">4</div>
+          <div class="step-label">Lifestyle</div>
+        </div>
+        <div class="step" data-step="5">
+          <div class="step-number">5</div>
+          <div class="step-label">Review</div>
+        </div>
+      </div>
+
+      <!-- Survey Form -->
+      <div class="card">
+        <form id="surveyForm" class="survey-form">
+
+          <!-- Step 1: Personal Information -->
+          <div class="survey-section active" id="step1">
+            <h2 class="section-title">Personal Information</h2>
+            <p class="section-description">Help us understand your background</p>
+
+            <div class="form-group">
+              <label>Age Group</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="age_18-21" name="age" value="18-21">
+                  <label for="age_18-21">18-21</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="age_22-25" name="age" value="22-25">
+                  <label for="age_22-25">22-25</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="age_26-30" name="age" value="26-30">
+                  <label for="age_26-30">26-30</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="age_31+" name="age" value="31+">
+                  <label for="age_31+">31+</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Gender</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="gender_male" name="gender" value="male">
+                  <label for="gender_male">Male</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="gender_female" name="gender" value="female">
+                  <label for="gender_female">Female</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="gender_non-binary" name="gender" value="non-binary">
+                  <label for="gender_non-binary">Non-binary</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="gender_prefer-not" name="gender" value="prefer-not">
+                  <label for="gender_prefer-not">Prefer not to say</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Year of Study</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="year_first" name="year" value="first">
+                  <label for="year_first">First Year</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="year_second" name="year" value="second">
+                  <label for="year_second">Second Year</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="year_third" name="year" value="third">
+                  <label for="year_third">Third Year</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="year_postgrad" name="year" value="postgrad">
+                  <label for="year_postgrad">Postgraduate</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Academic Wellbeing -->
+          <div class="survey-section" id="step2">
+            <h2 class="section-title">Academic Wellbeing</h2>
+            <p class="section-description">Your academic experience and challenges</p>
+
+            <div class="form-group">
+              <label for="stress-level">Current academic stress level</label>
+              <div class="range-slider">
+                <input type="range" id="stress-level" name="stressLevel" min="1" max="10" value="5" class="slider">
+                <div class="slider-labels">
+                  <span>Very Low</span>
+                  <span class="slider-value" id="stress-value">5</span>
+                  <span>Very High</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="study-hours">Average daily study hours</label>
+              <select id="study-hours" name="studyHours" class="form-control">
+                <option value="">Select hours</option>
+                <option value="0-2">0-2 hours</option>
+                <option value="2-4">2-4 hours</option>
+                <option value="4-6">4-6 hours</option>
+                <option value="6-8">6-8 hours</option>
+                <option value="8+">8+ hours</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Main academic stressors (select all that apply)</label>
+              <div class="checkbox-group">
+                <div class="checkbox-option">
+                  <input type="checkbox" id="stressor_exams" name="stressors" value="exams">
+                  <label for="stressor_exams">Exams and assessments</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="stressor_deadlines" name="stressors" value="deadlines">
+                  <label for="stressor_deadlines">Assignment deadlines</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="stressor_workload" name="stressors" value="workload">
+                  <label for="stressor_workload">Heavy workload</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="stressor_understanding" name="stressors" value="understanding">
+                  <label for="stressor_understanding">Difficulty understanding material</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="stressor_time" name="stressors" value="time">
+                  <label for="stressor_time">Time management</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="stressor_group" name="stressors" value="group">
+                  <label for="stressor_group">Group work challenges</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confidence">Confidence in academic abilities</label>
+              <div class="range-slider">
+                <input type="range" id="confidence" name="confidence" min="1" max="10" value="5" class="slider">
+                <div class="slider-labels">
+                  <span>Not Confident</span>
+                  <span class="slider-value" id="confidence-value">5</span>
+                  <span>Very Confident</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Mental Health -->
+          <div class="survey-section" id="step3">
+            <h2 class="section-title">Mental Health & Wellbeing</h2>
+            <p class="section-description">Understanding your mental health needs</p>
+
+            <div class="form-group">
+              <label>In the past two weeks, how often have you felt overwhelmed?</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="overwhelm_never" name="overwhelm" value="never">
+                  <label for="overwhelm_never">Not at all</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="overwhelm_several" name="overwhelm" value="several">
+                  <label for="overwhelm_several">Several days</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="overwhelm_half" name="overwhelm" value="half">
+                  <label for="overwhelm_half">More than half the days</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="overwhelm_nearly" name="overwhelm" value="nearly">
+                  <label for="overwhelm_nearly">Nearly every day</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-quality">Sleep quality</label>
+              <div class="range-slider">
+                <input type="range" id="sleep-quality" name="sleepQuality" min="1" max="10" value="5" class="slider">
+                <div class="slider-labels">
+                  <span>Very Poor</span>
+                  <span class="slider-value" id="sleep-value">5</span>
+                  <span>Excellent</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Average hours of sleep on study nights</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="sleep_less4" name="sleepHours" value="less4">
+                  <label for="sleep_less4">Less than 4 hours</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="sleep_4-6" name="sleepHours" value="4-6">
+                  <label for="sleep_4-6">4-6 hours</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="sleep_6-8" name="sleepHours" value="6-8">
+                  <label for="sleep_6-8">6-8 hours</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="sleep_8plus" name="sleepHours" value="8plus">
+                  <label for="sleep_8plus">8+ hours</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="motivation">Current motivation level</label>
+              <div class="range-slider">
+                <input type="range" id="motivation" name="motivation" min="1" max="10" value="5" class="slider">
+                <div class="slider-labels">
+                  <span>Very Low</span>
+                  <span class="slider-value" id="motivation-value">5</span>
+                  <span>Very High</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Lifestyle & Support -->
+          <div class="survey-section" id="step4">
+            <h2 class="section-title">Lifestyle & Support Systems</h2>
+            <p class="section-description">Your daily habits and support network</p>
+
+            <div class="form-group">
+              <label>Physical activity frequency</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="exercise_never" name="exercise" value="never">
+                  <label for="exercise_never">Never</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="exercise_rarely" name="exercise" value="rarely">
+                  <label for="exercise_rarely">Rarely (1-2 times/month)</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="exercise_sometimes" name="exercise" value="sometimes">
+                  <label for="exercise_sometimes">Sometimes (1-2 times/week)</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="exercise_often" name="exercise" value="often">
+                  <label for="exercise_often">Often (3-4 times/week)</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="exercise_daily" name="exercise" value="daily">
+                  <label for="exercise_daily">Daily</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="social-support">Quality of social support</label>
+              <div class="range-slider">
+                <input type="range" id="social-support" name="socialSupport" min="1" max="10" value="5" class="slider">
+                <div class="slider-labels">
+                  <span>Poor</span>
+                  <span class="slider-value" id="social-value">5</span>
+                  <span>Excellent</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Study support resources used (select all that apply)</label>
+              <div class="checkbox-group">
+                <div class="checkbox-option">
+                  <input type="checkbox" id="support_youtube" name="support" value="youtube">
+                  <label for="support_youtube">YouTube/Online Tutorials</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="support_ai" name="support" value="ai">
+                  <label for="support_ai">AI Tools (ChatGPT, etc.)</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="support_tutors" name="support" value="tutors">
+                  <label for="support_tutors">University Tutors</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="support_peers" name="support" value="peers">
+                  <label for="support_peers">Study Groups/Peers</label>
+                </div>
+                <div class="checkbox-option">
+                  <input type="checkbox" id="support_counseling" name="support" value="counseling">
+                  <label for="support_counseling">Counseling Services</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Daily screen time for study</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="screen_less2" name="screenTime" value="less2">
+                  <label for="screen_less2">Less than 2 hours</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="screen_2-4" name="screenTime" value="2-4">
+                  <label for="screen_2-4">2-4 hours</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="screen_4-6" name="screenTime" value="4-6">
+                  <label for="screen_4-6">4-6 hours</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="screen_6-8" name="screenTime" value="6-8">
+                  <label for="screen_6-8">6-8 hours</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="screen_8plus" name="screenTime" value="8plus">
+                  <label for="screen_8plus">8+ hours</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Review & Additional Comments -->
+          <div class="survey-section" id="step5">
+            <h2 class="section-title">Review & Submit</h2>
+            <p class="section-description">Final thoughts and submission</p>
+
+            <div class="form-group">
+              <label for="challenges">What is your biggest challenge as an ICT student affecting your wellbeing?</label>
+              <textarea
+                id="challenges"
+                name="challenges"
+                class="form-control textarea"
+                rows="4"
+                placeholder="Share your main challenges..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="additional">Any additional comments or concerns?</label>
+              <textarea
+                id="additional"
+                name="additional"
+                class="form-control textarea"
+                rows="4"
+                placeholder="Share any other thoughts..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Would you like to receive personalized wellbeing recommendations?</label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="recommendations_yes" name="recommendations" value="yes" checked>
+                  <label for="recommendations_yes">Yes, send me recommendations</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="recommendations_no" name="recommendations" value="no">
+                  <label for="recommendations_no">No, thank you</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="survey-summary">
+              <h3>Survey Summary</h3>
+              <div class="summary-stats">
+                <div class="summary-item">
+                  <span class="summary-label">Questions Answered:</span>
+                  <span class="summary-value" id="answered-count">0</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Completion:</span>
+                  <span class="summary-value" id="completion-percent">0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success Message -->
+          <div class="survey-section" id="success">
+            <div class="success-container">
+              <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <h2>Survey Completed Successfully!</h2>
+              <p>Thank you for taking the time to complete the wellbeing assessment.</p>
+              <p>Your responses have been recorded and will help us provide you with personalized recommendations.</p>
+
+              <div class="success-actions">
+                <a href="dashboard.html" class="btn btn-primary">View Dashboard</a>
+                <a href="my-progress.html" class="btn btn-outline">Check Progress</a>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- Form Navigation -->
+        <div class="form-footer">
+          <div class="form-text">
+            Step <span id="current-step">1</span> of 5
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" id="prevBtn" class="btn btn-outline" style="display: none;">
+              Previous
+            </button>
+            <button type="button" id="nextBtn" class="btn btn-primary">
+              Next
+            </button>
+            <button type="button" id="submitBtn" class="btn btn-primary" style="display: none;">
+              Submit Survey
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script src="survey.js"></script>
+</body>
+</html>

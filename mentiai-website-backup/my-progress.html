@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <script type="module" src="main.js"></script>
+  <title>My Progress - MentiAI</title>
+</head>
+<body x-data="progressApp()">
+  <header>
+    <script src="chat-widget.js"></script>
+    <script src="notification.js"></script>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="#" class="active">My Progress</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar">JS</div>
+        <span>James Smith</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <h1>My Progress</h1>
+    <p>Track your mental wellness journey and see how far you've come.</p>
+
+    <!-- Progress Overview -->
+    <div class="progress-overview-grid">
+      <template x-for="stat in progressStats" :key="stat.id">
+        <div class="progress-stat-card">
+          <div class="stat-icon" :style="stat.iconStyle" x-html="stat.icon"></div>
+          <div class="stat-content">
+            <div class="stat-value" x-text="stat.value"></div>
+            <div class="stat-label" x-text="stat.label"></div>
+            <div class="stat-change" :class="stat.changeClass" x-text="stat.change"></div>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <!-- Main Progress Content -->
+    <div class="progress-dashboard">
+      <div class="progress-main">
+        <!-- Wellness Trends Chart -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Wellness Trends</h2>
+            <div class="card-actions">
+              <template x-for="period in timePeriods" :key="period">
+                <button class="btn btn-outline" 
+                        :class="{ 'active': activePeriod === period }"
+                        @click="setActivePeriod(period)"
+                        x-text="period">
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <div class="wellness-chart">
+            <div class="chart-legend">
+              <template x-for="metric in chartMetrics" :key="metric.name">
+                <div class="legend-item">
+                  <div class="legend-color" :style="'background-color: ' + metric.color"></div>
+                  <span x-text="metric.name"></span>
+                </div>
+              </template>
+            </div>
+
+            <div class="trend-chart">
+              <div class="chart-grid">
+                <div class="chart-line" data-metric="stress">
+                  <div class="line-points">
+                    <template x-for="point in chartPoints" :key="point.id">
+                      <div class="point" :style="'left: ' + point.left + '; top: ' + point.top"></div>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Goals Progress -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Current Goals</h2>
+            <button class="btn btn-primary" @click="showAddGoalModal = true">Add Goal</button>
+          </div>
+
+          <div class="goals-list">
+            <template x-for="goal in currentGoals" :key="goal.id">
+              <div class="goal-item">
+                <div class="goal-info">
+                  <h3 x-text="goal.title"></h3>
+                  <p x-text="goal.description"></p>
+                </div>
+                <div class="goal-progress">
+                  <div class="progress-circle" :data-progress="goal.progress">
+                    <span x-text="goal.display"></span>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Achievements</h2>
+          </div>
+
+          <div class="achievements-grid">
+            <template x-for="achievement in achievements" :key="achievement.id">
+              <div class="achievement-badge" :class="{ 'earned': achievement.earned }" @click="showAchievementDetails(achievement)">
+                <div class="badge-icon" x-text="achievement.icon"></div>
+                <div class="badge-title" x-text="achievement.title"></div>
+                <div class="badge-description" x-text="achievement.description"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Sidebar -->
+      <div class="progress-sidebar">
+        <!-- Weekly Summary -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">This Week's Summary</h3>
+          </div>
+
+          <div class="weekly-metrics">
+            <template x-for="metric in weeklyMetrics" :key="metric.id">
+              <div class="metric-item">
+                <div class="metric-label" x-text="metric.label"></div>
+                <div class="metric-value" x-text="metric.value"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Progress Insights -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Insights</h3>
+          </div>
+
+          <div class="insights-list">
+            <template x-for="insight in progressInsights" :key="insight.id">
+              <div class="insight-item" :class="insight.type">
+                <div class="insight-icon" x-text="insight.icon"></div>
+                <div class="insight-text" x-text="insight.text"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Quick Actions</h3>
+          </div>
+
+          <div class="quick-actions">
+            <template x-for="action in quickActions" :key="action.id">
+              <button class="action-btn" @click="performQuickAction(action.action)">
+                <div x-html="action.icon"></div>
+                <span x-text="action.label"></span>
+              </button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div x-show="showAddGoalModal" 
+         class="modal-overlay" 
+         @click.self="showAddGoalModal = false"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-1">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Add New Goal</h3>
+          <button @click="showAddGoalModal = false">×</button>
+        </div>
+        <div class="modal-body">
+          <form @submit.prevent="addGoal()">
+            <div class="form-group">
+              <label>Goal Title</label>
+              <input type="text" 
+                     class="form-control" 
+                     x-model="newGoal.title" 
+                     placeholder="e.g., Reduce exam stress"
+                     required>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea class="form-control" 
+                        x-model="newGoal.description" 
+                        rows="3"
+                        placeholder="Describe your goal in detail...">
+              </textarea>
+            </div>
+            <div class="form-group">
+              <label>Progress Type</label>
+              <select class="form-control" x-model="newGoal.type">
+                <option value="percentage">Percentage</option>
+                <option value="count">Count (e.g., 4/7)</option>
+                <option value="complete">Complete/Incomplete</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" @click="showAddGoalModal = false">
+            Cancel
+          </button>
+          <button type="button" class="btn btn-primary" @click="addGoal()">
+            Add Goal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievement Modal -->
+    <div x-show="showAchievementModal" 
+         class="modal-overlay" 
+         @click.self="showAchievementModal = false"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-1">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="achievement-modal-header">
+            <div class="achievement-icon-large" x-text="selectedAchievement.icon"></div>
+            <div>
+              <h3 x-text="selectedAchievement.title"></h3>
+              <p x-text="selectedAchievement.description"></p>
+            </div>
+          </div>
+          <button @click="showAchievementModal = false">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="achievement-details">
+            <div x-show="selectedAchievement.earned" class="achievement-earned">
+              <div class="earned-badge">✓ Earned</div>
+              <p>Congratulations! You've unlocked this achievement.</p>
+            </div>
+            <div x-show="!selectedAchievement.earned" class="achievement-progress">
+              <p>Keep working towards this goal!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function progressApp() {
+      return {
+        activePeriod: '30 Days',
+        showAddGoalModal: false,
+        showAchievementModal: false,
+        selectedAchievement: {},
+        
+        newGoal: {
+          title: '',
+          description: '',
+          type: 'percentage'
+        },
+
+        timePeriods: ['7 Days', '30 Days', '90 Days'],
+
+        progressStats: [
+          {
+            id: 1,
+            value: '87%',
+            label: 'Overall Improvement',
+            change: '+12% this month',
+            changeClass: 'positive',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>',
+            iconStyle: 'background-color: rgba(79, 70, 229, 0.1); color: var(--primary);'
+          },
+          {
+            id: 2,
+            value: '42',
+            label: 'Goals Achieved',
+            change: '+5 this week',
+            changeClass: 'positive',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"></path><path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path><path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path><path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path><path d="M12 21c0-1 1-3 3-3s3 2 3 3-1 3-3 3-3-2-3-3"></path></svg>',
+            iconStyle: 'background-color: rgba(16, 185, 129, 0.1); color: var(--secondary);'
+          },
+          {
+            id: 3,
+            value: '28',
+            label: 'Stress Incidents',
+            change: '-8% from last month',
+            changeClass: 'negative',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>',
+            iconStyle: 'background-color: rgba(245, 158, 11, 0.1); color: var(--warning);'
+          },
+          {
+            id: 4,
+            value: '156',
+            label: 'Days Active',
+            change: 'Current streak: 23 days',
+            changeClass: '',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M8 18l4 4 4-4"></path><path d="M8 6l4-4 4 4"></path></svg>',
+            iconStyle: 'background-color: rgba(16, 185, 129, 0.1); color: var(--secondary);'
+          }
+        ],
+
+        chartMetrics: [
+          { name: 'Stress Level', color: 'var(--primary)' },
+          { name: 'Mood', color: 'var(--secondary)' },
+          { name: 'Sleep Quality', color: 'var(--warning)' }
+        ],
+
+        chartPoints: [
+          { id: 1, left: '10%', top: '60%' },
+          { id: 2, left: '25%', top: '45%' },
+          { id: 3, left: '40%', top: '30%' },
+          { id: 4, left: '55%', top: '35%' },
+          { id: 5, left: '70%', top: '25%' },
+          { id: 6, left: '85%', top: '20%' }
+        ],
+
+        currentGoals: [
+          {
+            id: 1,
+            title: 'Reduce Exam Stress',
+            description: 'Practice mindfulness for 10 minutes daily before studying',
+            progress: 75,
+            display: '75%'
+          },
+          {
+            id: 2,
+            title: 'Improve Sleep Schedule',
+            description: 'Go to bed before 11 PM for 7 consecutive nights',
+            progress: 57,
+            display: '4/7'
+          },
+          {
+            id: 3,
+            title: 'Complete Weekly Surveys',
+            description: 'Fill out wellness check-in survey every week',
+            progress: 100,
+            display: '✓'
+          }
+        ],
+
+        achievements: [
+          {
+            id: 1,
+            title: 'Goal Setter',
+            description: 'Created your first wellness goal',
+            icon: '🎯',
+            earned: true
+          },
+          {
+            id: 2,
+            title: 'Data Tracker',
+            description: 'Completed 30 days of surveys',
+            icon: '📊',
+            earned: true
+          },
+          {
+            id: 3,
+            title: 'Mindfulness Master',
+            description: 'Practiced mindfulness for 7 days straight',
+            icon: '🧘',
+            earned: true
+          },
+          {
+            id: 4,
+            title: 'Stress Warrior',
+            description: 'Reduce stress incidents by 50%',
+            icon: '🌟',
+            earned: false
+          },
+          {
+            id: 5,
+            title: 'Consistency Champion',
+            description: 'Complete 100 days of tracking',
+            icon: '💪',
+            earned: false
+          },
+          {
+            id: 6,
+            title: 'Academic Balance',
+            description: 'Maintain wellness during exam period',
+            icon: '🎓',
+            earned: false
+          }
+        ],
+
+        weeklyMetrics: [
+          { id: 1, label: 'Surveys Completed', value: '6/7' },
+          { id: 2, label: 'Average Stress Level', value: '3.2/5' },
+          { id: 3, label: 'Sleep Hours', value: '7.5' },
+          { id: 4, label: 'Study Sessions', value: '12' }
+        ],
+
+        progressInsights: [
+          {
+            id: 1,
+            type: 'positive',
+            icon: '📈',
+            text: 'Your stress levels have improved 15% this month!'
+          },
+          {
+            id: 2,
+            type: 'neutral',
+            icon: '💡',
+            text: 'You tend to feel most stressed on Mondays. Consider planning lighter schedules.'
+          },
+          {
+            id: 3,
+            type: '',
+            icon: '🎯',
+            text: 'You\'re 3 goals away from reaching your monthly target.'
+          }
+        ],
+
+        quickActions: [
+          {
+            id: 1,
+            label: 'Take Survey',
+            action: 'survey',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-6 0v4"></path><rect x="2" y="9" width="20" height="12" rx="2" ry="2"></rect></svg>'
+          },
+          {
+            id: 2,
+            label: 'Log Mood',
+            action: 'mood',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>'
+          },
+          {
+            id: 3,
+            label: 'Set Goal',
+            action: 'goal',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"></path><path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path></svg>'
+          },
+          {
+            id: 4,
+            label: 'Export Data',
+            action: 'export',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>'
+          }
+        ],
+
+        init() {
+          // Initialize chat widget if available
+          if (typeof initMentiAIChat === 'function') {
+            initMentiAIChat();
+          }
+        },
+
+        setActivePeriod(period) {
+          this.activePeriod = period;
+          console.log('Changed time period to:', period);
+        },
+
+        addGoal() {
+          if (!this.newGoal.title.trim()) {
+            alert('Please enter a goal title');
+            return;
+          }
+
+          const goal = {
+            id: Date.now(),
+            title: this.newGoal.title,
+            description: this.newGoal.description,
+            progress: 0,
+            display: this.newGoal.type === 'percentage' ? '0%' : 
+                    this.newGoal.type === 'count' ? '0/1' : '○'
+          };
+
+          this.currentGoals.push(goal);
+          
+          // Reset form
+          this.newGoal = {
+            title: '',
+            description: '',
+            type: 'percentage'
+          };
+          
+          this.showAddGoalModal = false;
+          alert('Goal added successfully!');
+        },
+
+        showAchievementDetails(achievement) {
+          this.selectedAchievement = achievement;
+          this.showAchievementModal = true;
+        },
+
+        performQuickAction(action) {
+          switch (action) {
+            case 'survey':
+              window.location.href = 'survey.html';
+              break;
+            case 'mood':
+              alert('Opening mood tracker...');
+              break;
+            case 'goal':
+              this.showAddGoalModal = true;
+              break;
+            case 'export':
+              alert('Preparing data export...');
+              setTimeout(() => {
+                const link = document.createElement('a');
+                link.download = 'mentiai-progress-data.csv';
+                link.href = 'data:text/plain;charset=utf-8,Progress%20Data%20Export';
+                link.click();
+              }, 1000);
+              break;
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

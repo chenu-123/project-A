@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64; rv:137.0) Gecko/20100101 Firefox/137.0" version="26.2.14">
+  <diagram name="Page-1" id="zRYGAuRZb3KsIC_927vw">
+    <mxGraphModel dx="1834" dy="1636" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="xLakDARcGfj3RLLwtsKK-1" value="1. Home Page" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-790" y="-1000" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-2" value="2. Sign In" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-610" y="-1000" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-3" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-1" target="xLakDARcGfj3RLLwtsKK-2">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-670" y="-950" as="sourcePoint" />
+            <mxPoint x="-620" y="-1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-4" value="&lt;div&gt;&lt;b&gt;Condition:&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;Is Teacher?&lt;/b&gt;&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="-690" y="-900" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-5" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-2" target="xLakDARcGfj3RLLwtsKK-6">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-550" y="-930" as="sourcePoint" />
+            <mxPoint x="-410" y="-900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-32" value="Is Student" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-5">
+          <mxGeometry x="-0.0585" y="1" relative="1" as="geometry">
+            <mxPoint x="16" y="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-6" target="xLakDARcGfj3RLLwtsKK-42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-45" value="&lt;div&gt;Send stress&lt;/div&gt;&lt;div&gt;levels&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-44">
+          <mxGeometry x="0.0422" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-6" value="3b. Survey Page" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-410" y="-840" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-8" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-2" target="xLakDARcGfj3RLLwtsKK-9">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-470" y="-850" as="sourcePoint" />
+            <mxPoint x="-555" y="-860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-34" value="Is Teacher" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-8">
+          <mxGeometry x="0.12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-9" target="xLakDARcGfj3RLLwtsKK-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-36" value="&lt;div&gt;Sends&lt;/div&gt;&lt;div&gt;Text&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-35">
+          <mxGeometry x="0.3067" y="-1" relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-9" value="3a. Admin Page" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-610" y="-840" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-11" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-6">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-280" y="-730" as="sourcePoint" />
+            <mxPoint x="-355" y="-750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-12" target="xLakDARcGfj3RLLwtsKK-17">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-360" y="-650" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-28" value="&lt;div&gt;Sends to Machine Learning&lt;/div&gt;&lt;div&gt;model for analysis&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-26">
+          <mxGeometry x="0.2084" y="-1" relative="1" as="geometry">
+            <mxPoint x="59" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-12" value="4a,4b. Sends Data to Database" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-410" y="-750" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-13" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-9" target="xLakDARcGfj3RLLwtsKK-12">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-520" y="-730" as="sourcePoint" />
+            <mxPoint x="-470" y="-780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-31" value="&lt;div&gt;View Survey&lt;/div&gt;&lt;div&gt;Results&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-13">
+          <mxGeometry x="0.282" y="-1" relative="1" as="geometry">
+            <mxPoint x="-18" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-455" y="-780" as="sourcePoint" />
+            <mxPoint x="-455" y="-780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-17" value="4a,5b. Machine Learning" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-610" y="-680" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-19" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-17" target="xLakDARcGfj3RLLwtsKK-9">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="-680" y="-750" as="sourcePoint" />
+            <mxPoint x="-630" y="-800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-37" value="&lt;div&gt;Provide&lt;/div&gt;&lt;div&gt;Analytics&lt;/div&gt;&lt;div&gt;(Stress Level)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-19">
+          <mxGeometry x="0.04" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-23" target="xLakDARcGfj3RLLwtsKK-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-41" value="&lt;div&gt;Provide text&lt;/div&gt;&lt;div&gt;reccomendations&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-40">
+          <mxGeometry x="-0.0109" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-23" value="4a. &lt;br&gt;&lt;div&gt;ChatGPT/Bard&lt;/div&gt;&lt;div&gt;ect.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-830" y="-840" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.705;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-9" target="xLakDARcGfj3RLLwtsKK-23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-39" value="&lt;div&gt;Send stress&lt;/div&gt;&lt;div&gt;levels&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-38">
+          <mxGeometry x="0.3757" y="2" relative="1" as="geometry">
+            <mxPoint x="16" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="xLakDARcGfj3RLLwtsKK-42" target="xLakDARcGfj3RLLwtsKK-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-47" value="&lt;div&gt;Provide text&lt;/div&gt;&lt;div&gt;reccomendations&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="xLakDARcGfj3RLLwtsKK-46">
+          <mxGeometry x="-0.0447" y="-1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xLakDARcGfj3RLLwtsKK-42" value="4a. &lt;br&gt;&lt;div&gt;ChatGPT/Bard&lt;/div&gt;&lt;div&gt;ect.&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="-170" y="-840" width="110" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

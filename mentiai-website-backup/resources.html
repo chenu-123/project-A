@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="styles.css" rel="stylesheet">
+  <title>Resources - MentiAI</title>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">Menti<span>AI</span></div>
+    <nav>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="survey.html">Survey</a></li>
+        <li><a href="my-progress.html">My Progress</a></li>
+        <li><a href="#" class="active">Resources</a></li>
+        <li><a href="community.html">Community</a></li>
+      </ul>
+    </nav>
+    <div class="user-actions">
+      <a href="profile.html" class="user-profile">
+        <div class="avatar">JS</div>
+        <span>James Smith</span>
+      </a>
+    </div>
+  </header>
+
+  <main x-data="resourcesApp()">
+    <div class="resources-hero">
+      <h1>Resources & Support</h1>
+      <p>Access comprehensive tools, guides, and support materials to enhance your mental wellness journey.</p>
+
+      <div class="resources-search">
+        <div class="search-box">
+          <input type="text" 
+                 class="form-control" 
+                 placeholder="Search resources..."
+                 x-model="searchQuery"
+                 @input="filterResources()">
+          <button class="search-btn" @click="performSearch()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="resource-categories">
+        <template x-for="category in categories" :key="category.id">
+          <button class="category-filter" 
+                  :class="{ 'active': activeCategory === category.id }"
+                  @click="setActiveCategory(category.id)"
+                  x-text="category.name">
+          </button>
+        </template>
+      </div>
+    </div>
+
+    <!-- Featured Resources -->
+    <section class="featured-resources">
+      <h2>Featured Resources</h2>
+      <div class="featured-grid">
+        <template x-for="resource in featuredResources" :key="resource.id">
+          <div class="featured-card">
+            <div class="featured-image" :style="'background: ' + resource.gradient">
+              <div x-html="resource.icon"></div>
+            </div>
+            <div class="featured-content">
+              <h3 x-text="resource.title"></h3>
+              <p x-text="resource.description"></p>
+              <div class="featured-meta">
+                <span class="resource-type" x-text="resource.type"></span>
+                <span class="resource-duration" x-text="resource.duration"></span>
+              </div>
+              <button class="btn btn-primary" @click="openResource(resource)">
+                <span x-text="resource.buttonText"></span>
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Resource Sections -->
+    <section class="resource-sections">
+      <template x-for="section in filteredSections" :key="section.id">
+        <div class="resource-section" :data-category="section.category">
+          <h2 x-text="section.title"></h2>
+          <div class="resources-grid">
+            <template x-for="resource in section.resources" :key="resource.id">
+              <div class="resource-card" 
+                   x-show="resourceVisible(resource)"
+                   x-transition:enter="transition ease-out duration-300"
+                   x-transition:enter-start="opacity-0 transform translate-y-4"
+                   x-transition:enter-end="opacity-1 transform translate-y-0">
+                <div class="resource-header">
+                  <div class="resource-icon" 
+                       :class="section.category"
+                       :style="'background-color: ' + resource.iconBg + '; color: ' + resource.iconColor">
+                    <div x-html="resource.icon"></div>
+                  </div>
+                  <div class="resource-type-badge" x-text="resource.type"></div>
+                </div>
+                <h3 x-text="resource.title"></h3>
+                <p x-text="resource.description"></p>
+                <div class="resource-footer">
+                  <span class="resource-duration" x-text="resource.duration"></span>
+                  <button class="btn btn-outline btn-sm" @click="openResource(resource)">
+                    <span x-text="resource.buttonText || 'Learn More'"></span>
+                  </button>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="emergency-section" x-show="activeCategory === 'all' || activeCategory === 'emergency'">
+      <h2>Emergency Support & Crisis Resources</h2>
+      <div class="emergency-notice">
+        <div class="notice-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="notice-content">
+          <h3>If you're in crisis or need immediate support</h3>
+          <p>Please reach out to emergency services or one of the crisis hotlines below. Your safety and wellbeing are our top priority.</p>
+        </div>
+      </div>
+
+      <div class="emergency-contacts">
+        <template x-for="contact in emergencyContacts" :key="contact.id">
+          <div class="emergency-card" :class="{ 'urgent': contact.urgent }">
+            <div class="emergency-header">
+              <h3 x-text="contact.title"></h3>
+              <div class="urgency-badge" x-show="contact.urgent" x-text="contact.urgencyLabel"></div>
+              <div class="availability" x-show="!contact.urgent" x-text="contact.availability"></div>
+            </div>
+            <div class="contact-info">
+              <div class="contact-number" x-text="contact.number"></div>
+              <div class="contact-description" x-text="contact.description"></div>
+            </div>
+            <button class="btn" 
+                    :class="contact.urgent ? 'btn-danger' : 'btn-primary'"
+                    @click="callNumber(contact.number)">
+              Call Now
+            </button>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Quick Access Tools -->
+    <section class="quick-tools">
+      <h2>Quick Access Tools</h2>
+      <div class="tools-grid">
+        <template x-for="tool in quickTools" :key="tool.id">
+          <div class="tool-card">
+            <div class="tool-icon" x-html="tool.icon"></div>
+            <h3 x-text="tool.title"></h3>
+            <p x-text="tool.description"></p>
+            <button class="btn btn-primary" @click="openTool(tool)">
+              <span x-text="tool.buttonText"></span>
+            </button>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Resource Modal -->
+    <div class="modal-overlay" 
+         x-show="showResourceModal" 
+         @click.self="showResourceModal = false"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-1">
+      <div class="modal-content resource-modal"
+           x-transition:enter="transition ease-out duration-300"
+           x-transition:enter-start="opacity-0 transform translate-y-4 scale-95"
+           x-transition:enter-end="opacity-1 transform translate-y-0 scale-100">
+        <div class="modal-header">
+          <h3 x-text="selectedResource.title"></h3>
+          <button @click="showResourceModal = false">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="resource-modal-content">
+            <div class="resource-meta">
+              <span class="resource-type" x-text="selectedResource.type"></span>
+              <span class="resource-duration" x-text="selectedResource.duration"></span>
+            </div>
+            <p x-text="selectedResource.description"></p>
+            
+            <!-- Sample content based on resource type -->
+            <div x-show="selectedResource.type === 'Guide'">
+              <h4>Content Overview</h4>
+              <ul>
+                <li>Understanding stress triggers</li>
+                <li>Breathing and relaxation techniques</li>
+                <li>Time management strategies</li>
+                <li>When to seek professional help</li>
+              </ul>
+            </div>
+            
+            <div x-show="selectedResource.type === 'Video'">
+              <div class="video-placeholder">
+                <div class="video-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </div>
+                <p>Video content would be loaded here</p>
+              </div>
+            </div>
+            
+            <div x-show="selectedResource.type === 'Audio'">
+              <div class="audio-player">
+                <div class="audio-controls">
+                  <button class="btn btn-primary" @click="toggleAudio()">
+                    <span x-text="audioPlaying ? 'Pause' : 'Play'"></span>
+                  </button>
+                  <div class="audio-progress">
+                    <div class="progress-bar">
+                      <div class="progress-fill" :style="'width: ' + audioProgress + '%'"></div>
+                    </div>
+                    <span x-text="audioTime"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div x-show="selectedResource.type === 'Tool'">
+              <div class="tool-interface">
+                <h4>Interactive Tool</h4>
+                <p>This would contain the interactive tool interface</p>
+                <button class="btn btn-primary">Launch Tool</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" @click="bookmarkResource(selectedResource)">
+            <span x-text="selectedResource.bookmarked ? 'Bookmarked' : 'Bookmark'"></span>
+          </button>
+          <button type="button" class="btn btn-primary" @click="shareResource(selectedResource)">
+            Share
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 MentiAI - Supporting ICT Student Success</p>
+    <p>Privacy Policy | Terms of Service | Contact Support</p>
+  </footer>
+
+  <script>
+    function resourcesApp() {
+      return {
+        searchQuery: '',
+        activeCategory: 'all',
+        showResourceModal: false,
+        selectedResource: {},
+        audioPlaying: false,
+        audioProgress: 0,
+        audioTime: '0:00 / 5:23',
+
+        categories: [
+          { id: 'all', name: 'All Resources' },
+          { id: 'mental-health', name: 'Mental Health' },
+          { id: 'study-skills', name: 'Study Skills' },
+          { id: 'stress-management', name: 'Stress Management' },
+          { id: 'emergency', name: 'Emergency' }
+        ],
+
+        featuredResources: [
+          {
+            id: 1,
+            title: 'Exam Stress Management Guide',
+            description: 'Comprehensive strategies to manage exam anxiety and improve performance during stressful periods.',
+            type: 'Guide',
+            duration: '15 min read',
+            buttonText: 'Read Guide',
+            gradient: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"></path><path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path></svg>',
+            category: 'stress-management',
+            bookmarked: false
+          },
+          {
+            id: 2,
+            title: 'Mindfulness & Meditation',
+            description: 'Audio-guided meditation sessions designed specifically for students to reduce stress and improve focus.',
+            type: 'Audio',
+            duration: '5-20 min sessions',
+            buttonText: 'Start Session',
+            gradient: 'linear-gradient(135deg, #10b981, #059669)',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
+            category: 'mental-health',
+            bookmarked: false
+          },
+          {
+            id: 3,
+            title: 'Time Management Toolkit',
+            description: 'Interactive tools and templates to help you organize your study schedule and balance academic life.',
+            type: 'Tool',
+            duration: 'Interactive',
+            buttonText: 'Access Tools',
+            gradient: 'linear-gradient(135deg, #f59e0b, #d97706)',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>',
+            category: 'study-skills',
+            bookmarked: false
+          }
+        ],
+
+        resourceSections: [
+          {
+            id: 1,
+            title: 'Mental Health & Wellbeing',
+            category: 'mental-health',
+            resources: [
+              {
+                id: 101,
+                title: 'Understanding Anxiety in Students',
+                description: 'Learn about common anxiety symptoms, triggers, and when to seek professional help.',
+                type: 'Article',
+                duration: '8 min read',
+                buttonText: 'Read More',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"></path></svg>',
+                iconBg: 'rgba(239, 68, 68, 0.1)',
+                iconColor: '#ef4444',
+                bookmarked: false
+              },
+              {
+                id: 102,
+                title: 'Breathing Exercises for Calm',
+                description: 'Simple breathing techniques you can use anywhere to reduce stress and anxiety.',
+                type: 'Video',
+                duration: '12 min video',
+                buttonText: 'Watch Now',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>',
+                iconBg: 'rgba(239, 68, 68, 0.1)',
+                iconColor: '#ef4444',
+                bookmarked: false
+              },
+              {
+                id: 103,
+                title: 'Mood Tracking Journal',
+                description: 'Downloadable journal template to help you track and understand your emotional patterns.',
+                type: 'Workbook',
+                duration: 'PDF Download',
+                buttonText: 'Download',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>',
+                iconBg: 'rgba(239, 68, 68, 0.1)',
+                iconColor: '#ef4444',
+                bookmarked: false
+              }
+            ]
+          },
+          {
+            id: 2,
+            title: 'Study Skills & Academic Success',
+            category: 'study-skills',
+            resources: [
+              {
+                id: 201,
+                title: 'Effective Note-Taking Methods',
+                description: 'Master different note-taking techniques to improve retention and study efficiency.',
+                type: 'Guide',
+                duration: '10 min read',
+                buttonText: 'Learn More',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17" y1="15" x2="9" y2="15"></line></svg>',
+                iconBg: 'rgba(79, 70, 229, 0.1)',
+                iconColor: '#4f46e5',
+                bookmarked: false
+              },
+              {
+                id: 202,
+                title: 'Pomodoro Timer',
+                description: 'Built-in productivity timer to help you focus during study sessions with regular breaks.',
+                type: 'Tool',
+                duration: 'Interactive',
+                buttonText: 'Start Timer',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>',
+                iconBg: 'rgba(79, 70, 229, 0.1)',
+                iconColor: '#4f46e5',
+                bookmarked: false
+              },
+              {
+                id: 203,
+                title: 'Study Schedule Planner',
+                description: 'Customizable study schedule templates to help you organize your academic commitments.',
+                type: 'Template',
+                duration: 'Template',
+                buttonText: 'Get Template',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>',
+                iconBg: 'rgba(79, 70, 229, 0.1)',
+                iconColor: '#4f46e5',
+                bookmarked: false
+              }
+            ]
+          }
+        ],
+
+        emergencyContacts: [
+          {
+            id: 1,
+            title: 'Emergency Services',
+            number: '000',
+            description: 'For life-threatening emergencies',
+            urgent: true,
+            urgencyLabel: 'Immediate'
+          },
+          {
+            id: 2,
+            title: 'Lifeline Australia',
+            number: '13 11 14',
+            description: 'Crisis support and suicide prevention',
+            availability: '24/7 Available',
+            urgent: false
+          },
+          {
+            id: 3,
+            title: 'Beyond Blue',
+            number: '1300 22 4636',
+            description: 'Depression, anxiety and suicide prevention',
+            availability: '24/7 Available',
+            urgent: false
+          },
+          {
+            id: 4,
+            title: 'Student Support Services',
+            number: '(03) 9999 1234',
+            description: 'University counselling and support',
+            availability: 'Mon-Fri 9AM-5PM',
+            urgent: false
+          }
+        ],
+
+        quickTools: [
+          {
+            id: 1,
+            title: 'Stress Assessment',
+            description: 'Quick 5-minute assessment to identify your stress levels and triggers.',
+            buttonText: 'Take Assessment',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>'
+          },
+          {
+            id: 2,
+            title: 'Ask a Question',
+            description: 'Get answers to your mental health and academic questions from our support team.',
+            buttonText: 'Ask Now',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
+          },
+          {
+            id: 3,
+            title: 'Resource Library',
+            description: 'Browse our complete collection of downloadable resources and materials.',
+            buttonText: 'Browse Library',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M8 18l4 4 4-4"></path><path d="M8 6l4-4 4 4"></path></svg>'
+          },
+          {
+            id: 4,
+            title: 'Connect with Peers',
+            description: 'Join study groups and connect with other students for mutual support.',
+            buttonText: 'Join Community',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>'
+          }
+        ],
+
+        get filteredSections() {
+          if (this.activeCategory === 'all') {
+            return this.resourceSections;
+          }
+          return this.resourceSections.filter(section => section.category === this.activeCategory);
+        },
+
+        setActiveCategory(categoryId) {
+          this.activeCategory = categoryId;
+          this.filterResources();
+        },
+
+        filterResources() {
+          // This would filter resources based on search query and active category
+          // For now, we'll just update the display
+        },
+
+        performSearch() {
+          if (!this.searchQuery.trim()) return;
+          
+          // Simulate search functionality
+          alert(`Searching for: "${this.searchQuery}"`);
+          this.filterResources();
+        },
+
+        resourceVisible(resource) {
+          if (!this.searchQuery.trim()) return true;
+          
+          const query = this.searchQuery.toLowerCase();
+          return resource.title.toLowerCase().includes(query) || 
+                 resource.description.toLowerCase().includes(query) ||
+                 resource.type.toLowerCase().includes(query);
+        },
+
+        openResource(resource) {
+          this.selectedResource = { ...resource };
+          this.showResourceModal = true;
+        },
+
+        openTool(tool) {
+          // Simulate opening different tools
+          switch (tool.id) {
+            case 1:
+              alert('Opening Stress Assessment...');
+              // Would redirect to assessment page
+              break;
+            case 2:
+              alert('Opening Q&A support...');
+              // Would open chat or support form
+              break;
+            case 3:
+              alert('Opening Resource Library...');
+              // Would show expanded library view
+              break;
+            case 4:
+              alert('Redirecting to Community...');
+              // Would redirect to community page
+              window.location.href = 'community.html';
+              break;
+          }
+        },
+
+        callNumber(number) {
+          // Simulate calling emergency numbers
+          if (confirm(`Call ${number}?`)) {
+            // In a real app, this would initiate a phone call
+            alert(`Calling ${number}...`);
+          }
+        },
+
+        bookmarkResource(resource) {
+          resource.bookmarked = !resource.bookmarked;
+          const action = resource.bookmarked ? 'bookmarked' : 'removed from bookmarks';
+          alert(`Resource ${action}!`);
+        },
+
+        shareResource(resource) {
+          if (navigator.share) {
+            navigator.share({
+              title: resource.title,
+              text: resource.description,
+              url: window.location.href
+            });
+          } else {
+            // Fallback - copy to clipboard
+            navigator.clipboard.writeText(`${resource.title}\n${resource.description}\n${window.location.href}`);
+            alert('Resource details copied to clipboard!');
+          }
+        },
+
+        toggleAudio() {
+          this.audioPlaying = !this.audioPlaying;
+          
+          if (this.audioPlaying) {
+            // Simulate audio progress
+            const interval = setInterval(() => {
+              this.audioProgress += 2;
+              const minutes = Math.floor(this.audioProgress / 60 * 5.38);
+              const seconds = Math.floor((this.audioProgress / 60 * 5.38 % 1) * 60);
+              this.audioTime = `${minutes}:${seconds.toString().padStart(2, '0')} / 5:23`;
+              
+              if (this.audioProgress >= 100) {
+                clearInterval(interval);
+                this.audioPlaying = false;
+                this.audioProgress = 0;
+                this.audioTime = '0:00 / 5:23';
+              }
+            }, 100);
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Resource Modal Specific Styles */
+    .resource-modal {
+      max-width: 700px;
+    }
+
+    .resource-modal-content {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .resource-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resource-meta .resource-type {
+      background-color: var(--primary);
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .resource-meta .resource-duration {
+      color: var(--text-light);
+      font-size: 0.875rem;
+    }
+
+    /* Video Placeholder */
+    .video-placeholder {
+      background-color: var(--bg-light);
+      border-radius: 0.375rem;
+      padding: 2rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    .video-icon {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* Audio Player */
+    .audio-player {
+      background-color: var(--bg-light);
+      border-radius: 0.375rem;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .audio-progress {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background-color: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width 0.1s ease;
+    }
+
+    .audio-progress span {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    /* Tool Interface */
+    .tool-interface {
+      background-color: var(--bg-light);
+      border-radius: 0.375rem;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    /* Emergency Section Specific */
+    .emergency-section {
+      background-color: rgba(239, 68, 68, 0.02);
+      border: 1px solid rgba(239, 68, 68, 0.1);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+  </style>
